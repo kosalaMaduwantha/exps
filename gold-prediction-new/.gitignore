@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+artifacts/serving/
+.codebase-memory/
+*.egg-info/
+build/
+data/
+env/
+*.whl
+artifacts/
