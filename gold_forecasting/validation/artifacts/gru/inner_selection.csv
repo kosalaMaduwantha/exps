@@ -1,2 +1,0 @@
-candidate,inner_MAE,params,fold
-0,42.71559465908344,"{""group"": ""external"", ""lookback"": 20, ""units"": 32}",cv_1

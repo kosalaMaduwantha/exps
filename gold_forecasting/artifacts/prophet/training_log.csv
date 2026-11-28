@@ -1,6 +1,0 @@
-fold,seconds_including_selection,parameters,network_parameters
-cv_1,6.056391958001768,"{""group"": ""external"", ""changepoint_prior_scale"": 0.05}",
-cv_2,6.285610566003015,"{""group"": ""external"", ""changepoint_prior_scale"": 0.05}",
-cv_3,5.791513987001963,"{""group"": ""gold_only"", ""changepoint_prior_scale"": 0.05}",
-cv_4,7.128100275003817,"{""group"": ""external"", ""changepoint_prior_scale"": 0.2}",
-cv_5,7.792245992008247,"{""group"": ""external"", ""changepoint_prior_scale"": 0.2}",
