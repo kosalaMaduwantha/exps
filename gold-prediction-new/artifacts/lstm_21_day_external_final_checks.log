@@ -1,0 +1,44 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795070293.068499   26444 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795070298.663784   26444 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1795070300.158443   26444 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+FULL_ENSEMBLE_RELOAD_PARITY_PASSED
+cell_13:49: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+cell_13:89: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+cell_13:106: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+cell_13:121: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+cell_15:63: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+SMOKE: False | output: D:\tempory\gold-prediction\artifacts\lstm_21_day_external
+      fold  cutoff  stop
+0     cv_1    1473  1833
+1     cv_2    1833  2193
+2     cv_3    2193  2553
+3  holdout    2553  3057
+Saved charts to: D:\tempory\gold-prediction\artifacts\lstm_21_day_external\plots
+       origin  lead target_date  origin_price     forecast  checkpoint
+0  2026-10-26     1  2026-10-27        4015.8  4017.959998        True
+1  2026-10-26     2  2026-10-28        4015.8  4021.230734       False
+2  2026-10-26     3  2026-10-29        4015.8  4024.599290       False
+3  2026-10-26     4  2026-10-30        4015.8  4025.492931       False
+4  2026-10-26     5  2026-11-02        4015.8  4030.691869        True
+5  2026-10-26     6  2026-11-03        4015.8  4032.423267       False
+6  2026-10-26     7  2026-11-04        4015.8  4031.792223       False
+7  2026-10-26     8  2026-11-05        4015.8  4034.897811       False
+8  2026-10-26     9  2026-11-06        4015.8  4043.739024       False
+9  2026-10-26    10  2026-11-09        4015.8  4039.836965        True
+10 2026-10-26    11  2026-11-10        4015.8  4038.282571       False
+11 2026-10-26    12  2026-11-11        4015.8  4046.145229       False
+12 2026-10-26    13  2026-11-12        4015.8  4045.965923       False
+13 2026-10-26    14  2026-11-13        4015.8  4050.730981       False
+14 2026-10-26    15  2026-11-16        4015.8  4051.831590       False
+15 2026-10-26    16  2026-11-17        4015.8  4056.148022       False
+16 2026-10-26    17  2026-11-18        4015.8  4050.894337       False
+17 2026-10-26    18  2026-11-19        4015.8  4057.371500       False
+18 2026-10-26    19  2026-11-20        4015.8  4061.401911       False
+19 2026-10-26    20  2026-11-23        4015.8  4062.942737       False
+20 2026-10-26    21  2026-11-24        4015.8  4067.395404        True
+Saved chart to: D:\tempory\gold-prediction\artifacts\lstm_21_day_external\plots\future_forecast_path.png
+FULL_DIAGNOSTICS_PASSED

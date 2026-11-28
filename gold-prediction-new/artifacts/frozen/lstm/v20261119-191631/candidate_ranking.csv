@@ -1,0 +1,5 @@
+candidate,eligible,declared_columns,mean_inner_relative_mae,selected
+macro_drivers,True,13,1.0170360917984094,True
+broad_external,True,20,1.0219055064167,False
+market_risk,True,13,1.0301709348098707,False
+rates_dollar,True,10,1.0520345005489637,False

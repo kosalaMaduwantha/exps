@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "model_id": "gru",
+  "version": "holdout-2d6d2dd04d31b71c8bf6cc63",
+  "recipe": "validated_daily",
+  "training_cutoff": "2024-11-19",
+  "horizons": [
+    5,
+    21,
+    63,
+    126,
+    252
+  ],
+  "feature_columns": [
+    "gold_latest",
+    "gold_missing",
+    "gold_ret_5",
+    "gold_ret_20",
+    "gold_vol_20",
+    "year_sin",
+    "year_cos",
+    "weekday"
+  ],
+  "external_regressors": [],
+  "currency": "USD",
+  "target_unit": "USD; quotation unit must be confirmed with source",
+  "calendar": "weekday_grid",
+  "lookback": 20,
+  "config_hash": "51aa472ff660166623eea635354adfb5404dcde07efc0f3286354c653a42ed3d",
+  "data_hash": "108cf7c60544dca5e235391fa56188d31cfcbf08343fd908ef95fad87551cb01",
+  "interval_support": false,
+  "regressor_mode": "origin_held"
+}

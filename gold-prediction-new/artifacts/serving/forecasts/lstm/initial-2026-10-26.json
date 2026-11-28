@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "initial-2026-10-26",
+  "provenance": {
+    "schema_version": 1,
+    "model_id": "lstm",
+    "version": "initial-2026-10-26",
+    "recipe": "validated_daily",
+    "config_hash": "ca2ac44c2583d655c63583f06451934e9d17ed062ad2b70b225113d38b108909",
+    "data_hash": "8def8f47b89311a86ec05cd7a35ba26ed5c794a958107924fdceee1b16e12cfe",
+    "training_cutoff": "2026-10-26",
+    "assumptions": "Origin-time model features; no realized future external values.",
+    "created_at": "2026-11-05T03:32:30.720276Z"
+  },
+  "origin_date": "2026-10-26",
+  "origin_price": 4015.8,
+  "target_unit": "USD; quotation unit must be confirmed with source",
+  "points": [
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-02",
+      "horizon": 5,
+      "prediction": 4041.576714205742,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-24",
+      "horizon": 21,
+      "prediction": 4105.766453289986,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-21",
+      "horizon": 63,
+      "prediction": 4237.1585206031805,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-20",
+      "horizon": 126,
+      "prediction": 4822.598947262764,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-13",
+      "horizon": 252,
+      "prediction": 4772.927848505974,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    }
+  ]
+}

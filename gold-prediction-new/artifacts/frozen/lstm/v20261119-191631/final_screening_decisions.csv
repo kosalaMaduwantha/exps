@@ -1,0 +1,14 @@
+column,coverage,distinct,reason
+gold_ret_1_observed,0.7727272727272727,2308,always_kept_gold_baseline
+gold_ret_5,0.9764551994767822,2913,always_kept_gold_baseline
+gold_ret_20,0.9643557880967953,2877,always_kept_gold_baseline
+gold_vol_20,0.9453891432308699,2825,always_kept_gold_baseline
+gold_missing,1.0,2,always_kept_gold_baseline
+yield10_chg_5,0.9983649444081099,1207,kept
+yield10_chg_20,0.9934597776324395,1687,kept
+yield_spread,1.0,2282,kept
+dxy_ret_20,0.9934597776324395,141,kept
+dxy_age_days,1.0,34,kept
+cpi_yoy,0.9947678221059516,141,kept
+cpi_mom,0.987246566383257,140,kept
+fed_chg_20,0.9934597776324395,57,kept

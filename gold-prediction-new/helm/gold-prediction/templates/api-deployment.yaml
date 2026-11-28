@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "gold.apiName" . }}
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "gold.apiName" . }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "gold.apiName" . }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: api
+          image: {{ printf "%s:%s" .Values.api.image.repository (toString .Values.api.image.tag) | quote }}
+          imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+          env:
+            - {name: GOLD_SERVING_STACK, value: "v2"}
+          ports:
+            - {name: http, containerPort: 8000}
+          startupProbe:
+            {{- toYaml .Values.api.probes.startup | nindent 12 }}
+          livenessProbe:
+            {{- toYaml .Values.api.probes.liveness | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.api.probes.readiness | nindent 12 }}
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+          volumeMounts:
+            - {name: runtime, mountPath: /app/config.json, subPath: config.json, readOnly: true}
+            - {name: runtime, mountPath: /app/data, subPath: data, readOnly: true}
+            - {name: runtime, mountPath: /app/artifacts/frozen, subPath: artifacts/frozen, readOnly: true}
+            - {name: runtime, mountPath: /app/artifacts/serving_v2, subPath: artifacts/serving_v2, readOnly: true}
+      volumes:
+        - name: runtime
+          persistentVolumeClaim:
+            claimName: {{ required "runtime.existingClaim is required" .Values.runtime.existingClaim | quote }}
+            readOnly: true

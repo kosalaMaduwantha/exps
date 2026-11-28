@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gold-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gold-dashboard
+  template:
+    metadata:
+      labels:
+        app: gold-dashboard
+    spec:
+      containers:
+        - name: dashboard
+          image: gold-dashboard:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: GOLD_SERVING_STACK
+              value: v2
+            - name: GOLD_API_URL
+              value: http://gold-api:8000
+          ports:
+            - name: http
+              containerPort: 8501
+          startupProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gold-dashboard
+spec:
+  selector:
+    app: gold-dashboard
+  ports:
+    - port: 8501
+      targetPort: http

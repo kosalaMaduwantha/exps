@@ -1,0 +1,59 @@
+pipeline {
+    agent { label 'docker' }
+    tools { git 'Default' }
+    options { skipDefaultCheckout(true); disableConcurrentBuilds() }
+    parameters {
+        string(name: 'HARBOR_HOST', defaultValue: 'pr-harbour.pabc.int', description: 'Harbor hostname and optional port')
+        string(name: 'HARBOR_CREDENTIALS_ID', defaultValue: 'harbor-user', description: 'Jenkins username/password credentials ID')
+    }
+    environment {
+        DOCKERFILE = 'Dockerfile.dashboard'
+        IMAGE_NAME = 'gold-dashboard'
+    }
+    stages {
+        stage('Clean workspace') { steps { cleanWs() } }
+        stage('Checkout main') { steps { checkout scm } }
+        stage('Prepare image') {
+            steps {
+                script {
+                    if (!params.HARBOR_HOST?.trim() || !params.HARBOR_CREDENTIALS_ID?.trim()) {
+                        error('Set HARBOR_HOST and HARBOR_CREDENTIALS_ID.')
+                    }
+                    env.HARBOR_HOST = params.HARBOR_HOST.trim()
+                    env.COMMIT_ID = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                    env.LOCAL_IMAGE = "${env.IMAGE_NAME}:${env.COMMIT_ID}"
+                    env.REMOTE_IMAGE = "${env.HARBOR_HOST}/${env.IMAGE_NAME}:${env.COMMIT_ID}"
+                    env.DOCKER_CONFIG = "${pwd(tmp: true)}/harbor-docker-config"
+                    echo "Commit: ${env.COMMIT_ID}; image: ${env.REMOTE_IMAGE}"
+                }
+            }
+        }
+        stage('Login to Harbor') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: params.HARBOR_CREDENTIALS_ID.trim(), usernameVariable: 'HARBOR_USER', passwordVariable: 'HARBOR_PASS')]) {
+                    sh 'make registry-login'
+                }
+            }
+        }
+        stage('Build image') { steps { sh 'make image-build' } }
+        stage('Tag image') { steps { sh 'make image-tag' } }
+        stage('Push image') {
+            steps {
+                sh 'make image-push'
+                echo "Published ${env.REMOTE_IMAGE}"
+            }
+        }
+    }
+    post {
+        success { echo 'Image build and push completed successfully.' }
+        failure { echo 'Image build or push failed.' }
+        always {
+            script {
+                if (env.DOCKER_CONFIG?.trim()) {
+                    dir(env.DOCKER_CONFIG) { deleteDir() }
+                }
+            }
+            cleanWs(deleteDirs: true)
+        }
+    }
+}

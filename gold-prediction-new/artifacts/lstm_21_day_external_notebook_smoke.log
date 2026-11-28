@@ -1,0 +1,262 @@
+Executing notebook cell 1
+SMOKE: True | output: D:\tempory\gold-prediction\artifacts\lstm_21_day_external_smoke
+      fold  cutoff  stop
+0     cv_1    1473  1833
+1     cv_2    1833  2193
+2     cv_3    2193  2553
+3  holdout    2553  3057
+Executing notebook cell 3
+        candidate  ... declared_columns
+0       gold_only  ...                5
+1    rates_dollar  ...               10
+2     market_risk  ...               13
+3   macro_drivers  ...               13
+4  broad_external  ...               20
+
+[5 rows x 3 columns]
+             series  ... historical_vintages_verified
+0             brent  ...                        False
+1               wti  ...                        False
+2        brent_spot  ...                        False
+3           yield10  ...                        False
+4               dxy  ...                        False
+5               fed  ...                        False
+6           cpi_yoy  ...                        False
+7           cpi_mom  ...                        False
+8               gpr  ...                        False
+9           gpr_ma7  ...                        False
+10         gpr_acts  ...                        False
+11     gpr_acts_ma7  ...                        False
+12      gpr_threats  ...                        False
+13  gpr_threats_ma7  ...                        False
+
+[14 rows x 7 columns]
+                     missing_fraction
+gold_latest                  0.015370
+gold_missing                 0.000000
+gold_lag_1                   0.015697
+gold_lag_2                   0.016024
+gold_lag_5                   0.017005
+...                               ...
+yield_spread                 0.000000
+weekday                      0.000000
+year_sin                     0.000000
+year_cos                     0.000000
+gold_ret_1_observed          0.227273
+
+[76 rows x 1 columns]
+Executing notebook cell 5
+  identifier  cutoff  stop
+0    inner_1    1113  1233
+1    inner_2    1233  1353
+2    inner_3    1353  1473
+Origins: [1087 1088 1089 1090 1091] | labels: (5, 21)
+         1         2         3   ...        19        20        21
+0  0.004404  0.009479  0.012390  ... -0.016395 -0.010039 -0.008398
+1  0.005075  0.007986 -0.004017  ... -0.014443 -0.012802 -0.010073
+2  0.002911 -0.009092       NaN  ... -0.017878 -0.015148 -0.018112
+3 -0.012003       NaN -0.015492  ... -0.018059 -0.021022 -0.018604
+4       NaN -0.003489 -0.011992  ... -0.009020 -0.006601 -0.004733
+
+[5 rows x 21 columns]
+      1      2      3      4      5   ...     17    18    19    20    21
+0   True   True   True   True  False  ...  False  True  True  True  True
+1   True   True   True  False   True  ...   True  True  True  True  True
+2   True   True  False   True   True  ...   True  True  True  True  True
+3   True  False   True   True   True  ...   True  True  True  True  True
+4  False   True   True   True  False  ...   True  True  True  True  True
+
+[5 rows x 21 columns]
+Executing notebook cell 7
+def choose_training_epoch_count(
+    features: pd.DataFrame, prices: Array, columns: tuple[str, ...],
+    cutoff: int, seed: int, config: ExperimentConfig,
+) -> int:
+    """Choose duration using a purged chronological tail inside this fit's training block."""
+    import tensorflow as tf
+    tf.keras.backend.clear_session()
+    seed_everything(seed)
+    tf.keras.utils.set_random_seed(seed)
+    origins = select_training_forecast_origins(prices, cutoff, config)
+    split, training, validation = select_purged_epoch_origins(origins)
+    preprocessor = fit_feature_preprocessor(features, columns, split - 1)
+    transformed = transform_feature_rows(preprocessor, features, columns, cutoff)
+    labels, _ = build_cumulative_log_return_targets(prices, training, split - 1, config.leads)
+    mean, std = calculate_target_scaling_statistics(labels)
+    train_x, train_y, train_mask = prepare_masked_training_arrays(
+        transformed, prices, training, split - 1, mean, std, config
+    )
+    val_x, val_y, val_mask = prepare_masked_training_arrays(
+        transformed, prices, validation, cutoff, mean, std, config
+    )
+    model = create_lstm_model(len(columns), config)
+    history = model.fit(
+        train_x, train_y, sample_weight=train_mask,
+        validation_data=(val_x, val_y, val_mask),
+        epochs=config.max_epochs, batch_size=32, shuffle=False, verbose=0,
+        callbacks=[tf.keras.callbacks.EarlyStopping(
+            monitor="val_loss", patience=config.patience, restore_best_weights=True
+        )],
+    )
+    losses = np.asarray(history.history["val_loss"])
+    if not np.isfinite(losses).all():
+        raise ValueError("Nonfinite epoch-validation loss.")
+    return int(np.argmin(losses)) + 1
+
+def refit_lstm_on_available_training_data(
+    features: pd.DataFrame, prices: Array, columns: tuple[str, ...],
+    cutoff: int, seed: int, config: ExperimentConfig,
+) -> FittedSeedModel:
+    """Choose epochs, then fit fresh preprocessing/network using all allowed training rows."""
+    import tensorflow as tf
+    epochs = choose_training_epoch_count(features, prices, columns, cutoff, seed, config)
+    tf.keras.backend.clear_session()
+    seed_everything(seed)
+    tf.keras.utils.set_random_seed(seed)
+    preprocessor = fit_feature_preprocessor(features, columns, cutoff)
+    transformed = transform_feature_rows(preprocessor, features, columns, cutoff)
+    origins = select_training_forecast_origins(prices, cutoff, config)
+    labels, _ = build_cumulative_log_return_targets(prices, origins, cutoff, config.leads)
+    mean, std = calculate_target_scaling_statistics(labels)
+    inputs, response, weights = prepare_masked_training_arrays(
+        transformed, prices, origins, cutoff, mean, std, config
+    )
+    model = create_lstm_model(len(columns), config)
+    model.fit(inputs, response, sample_weight=weights, epochs=epochs,
+              batch_size=32, shuffle=False, verbose=0)
+    return FittedSeedModel(model, preprocessor, columns, mean, std, epochs, seed, cutoff)
+
+Executing notebook cell 9
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795066063.308059   25820 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795066071.324303   25820 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From D:\tempory\gold-prediction\env\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+cv_1/inner_1: gold_only, seed 42
+cv_1/inner_1: rates_dollar, seed 42
+cv_1/inner_1: market_risk, seed 42
+cv_1/inner_1: macro_drivers, seed 42
+cv_1/inner_1: broad_external, seed 42
+cv_1/inner_2: gold_only, seed 42
+cv_1/inner_2: rates_dollar, seed 42
+cv_1/inner_2: market_risk, seed 42
+cv_1/inner_2: macro_drivers, seed 42
+cv_1/inner_2: broad_external, seed 42
+cv_1/inner_3: gold_only, seed 42
+cv_1/inner_3: rates_dollar, seed 42
+cv_1/inner_3: market_risk, seed 42
+cv_1/inner_3: macro_drivers, seed 42
+cv_1/inner_3: broad_external, seed 42
+cv_1/outer: gold_only, seed 42
+cv_1/outer: rates_dollar, seed 42
+        candidate  eligible  ...  mean_inner_relative_mae  selected
+0    rates_dollar      True  ...                 0.985785      True
+1     market_risk      True  ...                 0.993239     False
+2   macro_drivers      True  ...                 1.005426     False
+3  broad_external      True  ...                 1.013263     False
+
+[4 rows x 5 columns]
+    fold    split       candidate  ... eligible  best_epochs  selection_score
+0   cv_1  inner_1       gold_only  ...     True          2.0         1.005916
+1   cv_1  inner_1       gold_only  ...     True          NaN         1.005916
+2   cv_1  inner_1    rates_dollar  ...     True          1.0         0.991141
+3   cv_1  inner_1    rates_dollar  ...     True          NaN         0.991141
+4   cv_1  inner_1     market_risk  ...     True          2.0         0.984438
+5   cv_1  inner_1     market_risk  ...     True          NaN         0.984438
+6   cv_1  inner_1   macro_drivers  ...     True          2.0         0.992560
+7   cv_1  inner_1   macro_drivers  ...     True          NaN         0.992560
+8   cv_1  inner_1  broad_external  ...     True          2.0         0.991623
+9   cv_1  inner_1  broad_external  ...     True          NaN         0.991623
+10  cv_1  inner_2       gold_only  ...     True          2.0         0.969603
+11  cv_1  inner_2       gold_only  ...     True          NaN         0.969603
+12  cv_1  inner_2    rates_dollar  ...     True          2.0         0.981270
+13  cv_1  inner_2    rates_dollar  ...     True          NaN         0.981270
+14  cv_1  inner_2     market_risk  ...     True          2.0         1.009618
+15  cv_1  inner_2     market_risk  ...     True          NaN         1.009618
+16  cv_1  inner_2   macro_drivers  ...     True          2.0         1.015280
+17  cv_1  inner_2   macro_drivers  ...     True          NaN         1.015280
+18  cv_1  inner_2  broad_external  ...     True          2.0         1.013462
+19  cv_1  inner_2  broad_external  ...     True          NaN         1.013462
+20  cv_1  inner_3       gold_only  ...     True          2.0         0.974643
+21  cv_1  inner_3       gold_only  ...     True          NaN         0.974643
+22  cv_1  inner_3    rates_dollar  ...     True          2.0         0.984944
+23  cv_1  inner_3    rates_dollar  ...     True          NaN         0.984944
+24  cv_1  inner_3     market_risk  ...     True          2.0         0.985662
+25  cv_1  inner_3     market_risk  ...     True          NaN         0.985662
+26  cv_1  inner_3   macro_drivers  ...     True          2.0         1.008439
+27  cv_1  inner_3   macro_drivers  ...     True          NaN         1.008439
+28  cv_1  inner_3  broad_external  ...     True          2.0         1.034703
+29  cv_1  inner_3  broad_external  ...     True          NaN         1.034703
+
+[30 rows x 7 columns]
+               group  mean_importance  ...    split       candidate
+0              rates         0.001536  ...  inner_1    rates_dollar
+1        usd_monthly         0.015440  ...  inner_1    rates_dollar
+2              rates         0.004835  ...  inner_1     market_risk
+3        usd_monthly         0.010822  ...  inner_1     market_risk
+4               risk         0.003756  ...  inner_1     market_risk
+5              rates         0.000159  ...  inner_1   macro_drivers
+6        usd_monthly         0.012174  ...  inner_1   macro_drivers
+7   inflation_policy         0.008134  ...  inner_1   macro_drivers
+8              rates         0.005664  ...  inner_1  broad_external
+9        usd_monthly         0.007684  ...  inner_1  broad_external
+10              risk        -0.001790  ...  inner_1  broad_external
+11  inflation_policy         0.009395  ...  inner_1  broad_external
+12               oil        -0.007551  ...  inner_1  broad_external
+13             rates        -0.009180  ...  inner_2    rates_dollar
+14       usd_monthly         0.017001  ...  inner_2    rates_dollar
+15             rates        -0.020750  ...  inner_2     market_risk
+16       usd_monthly         0.011382  ...  inner_2     market_risk
+17              risk        -0.027599  ...  inner_2     market_risk
+18             rates        -0.031142  ...  inner_2   macro_drivers
+19       usd_monthly         0.012745  ...  inner_2   macro_drivers
+20  inflation_policy        -0.000959  ...  inner_2   macro_drivers
+21             rates         0.000675  ...  inner_2  broad_external
+22       usd_monthly         0.012818  ...  inner_2  broad_external
+23              risk        -0.006832  ...  inner_2  broad_external
+24  inflation_policy        -0.021448  ...  inner_2  broad_external
+25               oil         0.009567  ...  inner_2  broad_external
+26             rates        -0.003617  ...  inner_3    rates_dollar
+27       usd_monthly        -0.009247  ...  inner_3    rates_dollar
+28             rates        -0.007067  ...  inner_3     market_risk
+29       usd_monthly        -0.007364  ...  inner_3     market_risk
+30              risk         0.001379  ...  inner_3     market_risk
+31             rates         0.003095  ...  inner_3   macro_drivers
+32       usd_monthly        -0.014687  ...  inner_3   macro_drivers
+33  inflation_policy        -0.062134  ...  inner_3   macro_drivers
+34             rates        -0.019574  ...  inner_3  broad_external
+35       usd_monthly        -0.000051  ...  inner_3  broad_external
+36              risk        -0.000896  ...  inner_3  broad_external
+37  inflation_policy        -0.065328  ...  inner_3  broad_external
+38               oil        -0.014051  ...  inner_3  broad_external
+
+[39 rows x 6 columns]
+     lead   n  return_mae  return_rmse  ...  fold     candidate       role      seed
+21      1  28    0.007596     0.009639  ...  cv_1     gold_only  reference  ensemble
+25      5  30    0.011698     0.016880  ...  cv_1     gold_only  reference  ensemble
+30     10  28    0.021403     0.027427  ...  cv_1     gold_only  reference  ensemble
+41     21  29    0.025366     0.032391  ...  cv_1     gold_only  reference  ensemble
+63      1  28    0.007555     0.009577  ...  cv_1  rates_dollar   selected  ensemble
+67      5  30    0.011828     0.017153  ...  cv_1  rates_dollar   selected  ensemble
+72     10  28    0.021667     0.027629  ...  cv_1  rates_dollar   selected  ensemble
+83     21  29    0.025181     0.032587  ...  cv_1  rates_dollar   selected  ensemble
+84      1  28    0.007482     0.009641  ...  cv_1   persistence  reference  ensemble
+88      5  30    0.011625     0.016563  ...  cv_1   persistence  reference  ensemble
+93     10  28    0.020590     0.026599  ...  cv_1   persistence  reference  ensemble
+104    21  29    0.024319     0.030708  ...  cv_1   persistence  reference  ensemble
+
+[12 rows x 12 columns]
+Executing notebook cell 11
+Smoke check complete: no final model or forecast was published.
+Executing notebook cell 13
+cell_13:32: UserWarning: This axis already has a converter set and is updating to a potentially incompatible converter
+cell_13:48: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+cell_13:88: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+cell_13:105: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+cell_13:120: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+Saved charts to: D:\tempory\gold-prediction\artifacts\lstm_21_day_external_smoke\plots
+Executing notebook cell 15
+No future forecast yet: run the final cell of section 5.
+NOTEBOOK_SMOKE_PASSED

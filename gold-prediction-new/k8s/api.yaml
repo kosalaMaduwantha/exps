@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gold-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gold-api
+  template:
+    metadata:
+      labels:
+        app: gold-api
+    spec:
+      containers:
+        - name: api
+          image: gold-api:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: GOLD_SERVING_STACK
+              value: v2
+          ports:
+            - name: http
+              containerPort: 8000
+          volumeMounts:
+            - name: runtime
+              mountPath: /app/config.json
+              subPath: config.json
+              readOnly: true
+            - name: runtime
+              mountPath: /app/data
+              subPath: data
+              readOnly: true
+            - name: runtime
+              mountPath: /app/artifacts/frozen
+              subPath: artifacts/frozen
+              readOnly: true
+            - name: runtime
+              mountPath: /app/artifacts/serving_v2
+              subPath: artifacts/serving_v2
+              readOnly: true
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 60
+            timeoutSeconds: 60
+            failureThreshold: 3
+      volumes:
+        - name: runtime
+          persistentVolumeClaim:
+            claimName: gold-runtime
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gold-api
+spec:
+  selector:
+    app: gold-api
+  ports:
+    - port: 8000
+      targetPort: http

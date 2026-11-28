@@ -1,0 +1,195 @@
+[0.0s] cv_1/inner_1: gold_only, seed 42
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795065904.571602   16228 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795065908.811787   16228 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From D:\tempory\gold-prediction\env\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[14.2s] cv_1/inner_1: gold_only, seed 43
+[22.0s] cv_1/inner_1: gold_only, seed 44
+[35.5s] cv_1/inner_1: rates_dollar, seed 42
+[46.0s] cv_1/inner_1: rates_dollar, seed 43
+[53.1s] cv_1/inner_1: rates_dollar, seed 44
+[61.2s] cv_1/inner_1: market_risk, seed 42
+[67.4s] cv_1/inner_1: market_risk, seed 43
+[77.2s] cv_1/inner_1: market_risk, seed 44
+[85.6s] cv_1/inner_1: macro_drivers, seed 42
+[96.4s] cv_1/inner_1: macro_drivers, seed 43
+[106.0s] cv_1/inner_1: macro_drivers, seed 44
+[121.3s] cv_1/inner_1: broad_external, seed 42
+[136.7s] cv_1/inner_1: broad_external, seed 43
+[145.0s] cv_1/inner_1: broad_external, seed 44
+[172.3s] cv_1/inner_2: gold_only, seed 42
+[194.4s] cv_1/inner_2: gold_only, seed 43
+[209.3s] cv_1/inner_2: gold_only, seed 44
+[224.2s] cv_1/inner_2: rates_dollar, seed 42
+[251.9s] cv_1/inner_2: rates_dollar, seed 43
+[274.6s] cv_1/inner_2: rates_dollar, seed 44
+[302.5s] cv_1/inner_2: market_risk, seed 42
+[331.1s] cv_1/inner_2: market_risk, seed 43
+[345.4s] cv_1/inner_2: market_risk, seed 44
+[366.5s] cv_1/inner_2: macro_drivers, seed 42
+[384.1s] cv_1/inner_2: macro_drivers, seed 43
+[403.1s] cv_1/inner_2: macro_drivers, seed 44
+[432.5s] cv_1/inner_2: broad_external, seed 42
+[444.3s] cv_1/inner_2: broad_external, seed 43
+[456.2s] cv_1/inner_2: broad_external, seed 44
+[469.6s] cv_1/inner_3: gold_only, seed 42
+[480.6s] cv_1/inner_3: gold_only, seed 43
+[491.3s] cv_1/inner_3: gold_only, seed 44
+[506.9s] cv_1/inner_3: rates_dollar, seed 42
+[519.4s] cv_1/inner_3: rates_dollar, seed 43
+[531.0s] cv_1/inner_3: rates_dollar, seed 44
+[553.5s] cv_1/inner_3: market_risk, seed 42
+[567.2s] cv_1/inner_3: market_risk, seed 43
+[578.3s] cv_1/inner_3: market_risk, seed 44
+[589.9s] cv_1/inner_3: macro_drivers, seed 42
+[617.9s] cv_1/inner_3: macro_drivers, seed 43
+[642.2s] cv_1/inner_3: macro_drivers, seed 44
+[669.5s] cv_1/inner_3: broad_external, seed 42
+[687.0s] cv_1/inner_3: broad_external, seed 43
+[699.7s] cv_1/inner_3: broad_external, seed 44
+[712.7s] cv_1/outer: gold_only, seed 42
+[725.0s] cv_1/outer: gold_only, seed 43
+[734.8s] cv_1/outer: gold_only, seed 44
+[745.7s] cv_1/outer: market_risk, seed 42
+[764.8s] cv_1/outer: market_risk, seed 43
+[790.0s] cv_1/outer: market_risk, seed 44
+[812.2s] cv_2/inner_1: gold_only, seed 42
+[821.4s] cv_2/inner_1: gold_only, seed 43
+[832.5s] cv_2/inner_1: gold_only, seed 44
+[841.4s] cv_2/inner_1: rates_dollar, seed 42
+[852.4s] cv_2/inner_1: rates_dollar, seed 43
+[880.7s] cv_2/inner_1: rates_dollar, seed 44
+[908.3s] cv_2/inner_1: market_risk, seed 42
+[944.3s] cv_2/inner_1: market_risk, seed 43
+[979.4s] cv_2/inner_1: market_risk, seed 44
+[1005.2s] cv_2/inner_1: macro_drivers, seed 42
+[1017.1s] cv_2/inner_1: macro_drivers, seed 43
+[1035.1s] cv_2/inner_1: macro_drivers, seed 44
+[1054.5s] cv_2/inner_1: broad_external, seed 42
+[1064.3s] cv_2/inner_1: broad_external, seed 43
+[1077.8s] cv_2/inner_1: broad_external, seed 44
+[1094.3s] cv_2/inner_2: gold_only, seed 42
+[1115.5s] cv_2/inner_2: gold_only, seed 43
+[1130.0s] cv_2/inner_2: gold_only, seed 44
+[1141.1s] cv_2/inner_2: rates_dollar, seed 42
+[1173.7s] cv_2/inner_2: rates_dollar, seed 43
+[1187.9s] cv_2/inner_2: rates_dollar, seed 44
+[1205.8s] cv_2/inner_2: market_risk, seed 42
+[1220.9s] cv_2/inner_2: market_risk, seed 43
+[1235.2s] cv_2/inner_2: market_risk, seed 44
+[1252.8s] cv_2/inner_2: macro_drivers, seed 42
+[1277.4s] cv_2/inner_2: macro_drivers, seed 43
+[1305.2s] cv_2/inner_2: macro_drivers, seed 44
+[1323.3s] cv_2/inner_2: broad_external, seed 42
+[1337.8s] cv_2/inner_2: broad_external, seed 43
+[1353.8s] cv_2/inner_2: broad_external, seed 44
+[1369.7s] cv_2/inner_3: gold_only, seed 42
+[1394.3s] cv_2/inner_3: gold_only, seed 43
+[1426.7s] cv_2/inner_3: gold_only, seed 44
+[1456.1s] cv_2/inner_3: rates_dollar, seed 42
+[1482.9s] cv_2/inner_3: rates_dollar, seed 43
+[1496.2s] cv_2/inner_3: rates_dollar, seed 44
+[1522.3s] cv_2/inner_3: market_risk, seed 42
+[1534.8s] cv_2/inner_3: market_risk, seed 43
+[1545.4s] cv_2/inner_3: market_risk, seed 44
+[1559.8s] cv_2/inner_3: macro_drivers, seed 42
+[1599.3s] cv_2/inner_3: macro_drivers, seed 43
+[1634.8s] cv_2/inner_3: macro_drivers, seed 44
+[1664.1s] cv_2/inner_3: broad_external, seed 42
+[1675.8s] cv_2/inner_3: broad_external, seed 43
+[1691.9s] cv_2/inner_3: broad_external, seed 44
+[1707.8s] cv_2/outer: gold_only, seed 42
+[1722.4s] cv_2/outer: gold_only, seed 43
+[1733.6s] cv_2/outer: gold_only, seed 44
+[1744.9s] cv_2/outer: broad_external, seed 42
+[1756.9s] cv_2/outer: broad_external, seed 43
+[1769.9s] cv_2/outer: broad_external, seed 44
+[1784.9s] cv_3/inner_1: gold_only, seed 42
+[1799.7s] cv_3/inner_1: gold_only, seed 43
+[1811.9s] cv_3/inner_1: gold_only, seed 44
+[1824.0s] cv_3/inner_1: rates_dollar, seed 42
+[1840.7s] cv_3/inner_1: rates_dollar, seed 43
+[1862.1s] cv_3/inner_1: rates_dollar, seed 44
+[1889.6s] cv_3/inner_1: market_risk, seed 42
+[1908.4s] cv_3/inner_1: market_risk, seed 43
+[1927.1s] cv_3/inner_1: market_risk, seed 44
+[1946.2s] cv_3/inner_1: macro_drivers, seed 42
+[1959.9s] cv_3/inner_1: macro_drivers, seed 43
+[1973.6s] cv_3/inner_1: macro_drivers, seed 44
+[1990.0s] cv_3/inner_1: broad_external, seed 42
+[2003.5s] cv_3/inner_1: broad_external, seed 43
+[2016.9s] cv_3/inner_1: broad_external, seed 44
+[2035.6s] cv_3/inner_2: gold_only, seed 42
+[2066.3s] cv_3/inner_2: gold_only, seed 43
+[2106.4s] cv_3/inner_2: gold_only, seed 44
+[2137.9s] cv_3/inner_2: rates_dollar, seed 42
+[2151.9s] cv_3/inner_2: rates_dollar, seed 43
+[2165.3s] cv_3/inner_2: rates_dollar, seed 44
+[2191.2s] cv_3/inner_2: market_risk, seed 42
+[2205.0s] cv_3/inner_2: market_risk, seed 43
+[2218.3s] cv_3/inner_2: market_risk, seed 44
+[2235.6s] cv_3/inner_2: macro_drivers, seed 42
+[2273.1s] cv_3/inner_2: macro_drivers, seed 43
+[2298.5s] cv_3/inner_2: macro_drivers, seed 44
+[2326.6s] cv_3/inner_2: broad_external, seed 42
+[2344.4s] cv_3/inner_2: broad_external, seed 43
+[2360.0s] cv_3/inner_2: broad_external, seed 44
+[2392.9s] cv_3/inner_3: gold_only, seed 42
+[2423.6s] cv_3/inner_3: gold_only, seed 43
+[2470.4s] cv_3/inner_3: gold_only, seed 44
+[2499.9s] cv_3/inner_3: rates_dollar, seed 42
+[2519.9s] cv_3/inner_3: rates_dollar, seed 43
+[2562.6s] cv_3/inner_3: rates_dollar, seed 44
+[2595.5s] cv_3/inner_3: market_risk, seed 42
+[2617.9s] cv_3/inner_3: market_risk, seed 43
+[2635.1s] cv_3/inner_3: market_risk, seed 44
+[2656.9s] cv_3/inner_3: macro_drivers, seed 42
+[2675.7s] cv_3/inner_3: macro_drivers, seed 43
+[2692.0s] cv_3/inner_3: macro_drivers, seed 44
+[2718.6s] cv_3/inner_3: broad_external, seed 42
+[2735.6s] cv_3/inner_3: broad_external, seed 43
+[2750.1s] cv_3/inner_3: broad_external, seed 44
+[2783.5s] cv_3/outer: gold_only, seed 42
+[2815.1s] cv_3/outer: gold_only, seed 43
+[2830.0s] cv_3/outer: gold_only, seed 44
+[2858.2s] cv_3/outer: macro_drivers, seed 42
+[2872.7s] cv_3/outer: macro_drivers, seed 43
+[2887.7s] cv_3/outer: macro_drivers, seed 44
+     candidate  eligible  declared_columns  mean_inner_relative_mae  selected
+ macro_drivers      True                13                 1.017036      True
+broad_external      True                20                 1.021906     False
+   market_risk      True                13                 1.030171     False
+  rates_dollar      True                10                 1.052035     False
+# External-feature LSTM selection
+
+Selected candidate: **macro_drivers**.
+
+Inputs: gold_ret_1_observed, gold_ret_5, gold_ret_20, gold_vol_20, gold_missing, yield10_chg_5, yield10_chg_20, yield_spread, dxy_ret_20, dxy_age_days, cpi_yoy, cpi_mom, fed_chg_20.
+
+Mean inner checkpoint relative MAE: 1.017036; gold-only: 1.014744; persistence: 1.000000.
+
+Beats gold-only on inner score: False. Beats persistence on inner score: False.
+
+Selection uses equally weighted inner blocks and mean seed log-return predictions. Only external candidates are eligible; ties within 0.001 prefer fewer declared columns. Outer scores do not enter ranking. Seed and block variation are descriptive, not statistical significance. Final refit has no fresh untouched-test result.
+
+## Outer checkpoint scores
+
+~~~text
+fold  role       candidate     
+cv_1  reference  gold_only         1.017758
+                 persistence       1.000000
+      selected   market_risk       1.091895
+cv_2  reference  gold_only         1.007294
+                 persistence       1.000000
+      selected   broad_external    1.012365
+cv_3  reference  gold_only         1.032878
+                 persistence       1.000000
+      selected   macro_drivers     0.987789
+~~~
+
+Historical macro vintages are unavailable; publication dates are assumed. Dollar data is monthly. Future dates follow weekdays, not exchange holidays.
+
+{"elapsed_seconds": 2970.313}

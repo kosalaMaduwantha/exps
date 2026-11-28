@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "snapshot_id": "v20261119-191631-20261026",
+  "provenance": {
+    "schema_version": 2,
+    "model_id": "lstm",
+    "version": "v20261119-191631",
+    "recipe": "lstm_21_day_external",
+    "selected_candidate": "macro_drivers",
+    "schema_digest": "5169293122dc8dc5a944829e5fb7f50a97388b16a05bf2e7fae4620028728b95",
+    "data_digest": "c10a9633d7737a0b9363c409cd0a63f03b6447ba0a18816d8b224634123fb874",
+    "training_cutoff": "2026-10-26",
+    "frozen_at": "2026-11-19T19:16:31.526496Z",
+    "assumptions": "Frozen lead-path ensemble from observed origin-time features; weekday grid, not exchange holidays; no intervals fabricated.",
+    "created_at": "2026-11-19T19:30:49.370155Z"
+  },
+  "origin_date": "2026-10-26",
+  "origin_price": 4015.8,
+  "points": [
+    {
+      "schema_version": 2,
+      "target_date": "2026-10-27",
+      "lead": 1,
+      "prediction": 4017.9599989051567,
+      "checkpoint": true
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-10-28",
+      "lead": 2,
+      "prediction": 4021.230734315335,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-10-29",
+      "lead": 3,
+      "prediction": 4024.5992897791234,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-10-30",
+      "lead": 4,
+      "prediction": 4025.4929316608163,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-02",
+      "lead": 5,
+      "prediction": 4030.691868240646,
+      "checkpoint": true
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-03",
+      "lead": 6,
+      "prediction": 4032.4232661833057,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-04",
+      "lead": 7,
+      "prediction": 4031.7922233270156,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-05",
+      "lead": 8,
+      "prediction": 4034.897813496226,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-06",
+      "lead": 9,
+      "prediction": 4043.739025231961,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-09",
+      "lead": 10,
+      "prediction": 4039.836965125747,
+      "checkpoint": true
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-10",
+      "lead": 11,
+      "prediction": 4038.2825714485443,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-11",
+      "lead": 12,
+      "prediction": 4046.1452283459366,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-12",
+      "lead": 13,
+      "prediction": 4045.9659237818714,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-13",
+      "lead": 14,
+      "prediction": 4050.7309804460097,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-16",
+      "lead": 15,
+      "prediction": 4051.8315897321595,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-17",
+      "lead": 16,
+      "prediction": 4056.1480218116108,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-18",
+      "lead": 17,
+      "prediction": 4050.894337462084,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-19",
+      "lead": 18,
+      "prediction": 4057.3715028389815,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-20",
+      "lead": 19,
+      "prediction": 4061.4019137570126,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-23",
+      "lead": 20,
+      "prediction": 4062.9427359672163,
+      "checkpoint": false
+    },
+    {
+      "schema_version": 2,
+      "target_date": "2026-11-24",
+      "lead": 21,
+      "prediction": 4067.395405951119,
+      "checkpoint": true
+    }
+  ]
+}

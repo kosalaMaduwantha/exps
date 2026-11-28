@@ -1,0 +1,13 @@
+fold,stage,identifier,cutoff,stop
+cv_1,inner,inner_1,1113,1233
+cv_1,inner,inner_2,1233,1353
+cv_1,inner,inner_3,1353,1473
+cv_1,outer,outer,1473,1833
+cv_2,inner,inner_1,1473,1593
+cv_2,inner,inner_2,1593,1713
+cv_2,inner,inner_3,1713,1833
+cv_2,outer,outer,1833,2193
+cv_3,inner,inner_1,1833,1953
+cv_3,inner,inner_2,1953,2073
+cv_3,inner,inner_3,2073,2193
+cv_3,outer,outer,2193,2553

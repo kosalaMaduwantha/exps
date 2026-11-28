@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "aggregation": "mean_log_return",
+  "model_id": "lstm",
+  "recipe": "lstm_21_day_external",
+  "selected_candidate": "macro_drivers",
+  "feature_columns": [
+    "gold_ret_1_observed",
+    "gold_ret_5",
+    "gold_ret_20",
+    "gold_vol_20",
+    "gold_missing",
+    "yield10_chg_5",
+    "yield10_chg_20",
+    "yield_spread",
+    "dxy_ret_20",
+    "dxy_age_days",
+    "cpi_yoy",
+    "cpi_mom",
+    "fed_chg_20"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "schema_digest": "5169293122dc8dc5a944829e5fb7f50a97388b16a05bf2e7fae4620028728b95",
+  "data_digest": "c10a9633d7737a0b9363c409cd0a63f03b6447ba0a18816d8b224634123fb874",
+  "frozen_at": "2026-11-19T19:16:31.526496+00:00",
+  "training_cutoff": "2026-10-26 00:00:00",
+  "config": {
+    "lookback": 20,
+    "leads": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "checkpoints": [
+      1,
+      5,
+      10,
+      21
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "validation_steps": 360,
+    "inner_splits": 3,
+    "stride": 5,
+    "max_epochs": 40,
+    "patience": 8,
+    "minimum_coverage": 0.6,
+    "minimum_distinct": 3,
+    "tie_tolerance": 0.001,
+    "importance_repeats": 5,
+    "smoke": false
+  },
+  "members": [
+    {
+      "seed": 42,
+      "network": "network_seed_42.keras",
+      "preprocessing": "preprocessing_seed_42.joblib"
+    },
+    {
+      "seed": 43,
+      "network": "network_seed_43.keras",
+      "preprocessing": "preprocessing_seed_43.joblib"
+    },
+    {
+      "seed": 44,
+      "network": "network_seed_44.keras",
+      "preprocessing": "preprocessing_seed_44.joblib"
+    }
+  ]
+}

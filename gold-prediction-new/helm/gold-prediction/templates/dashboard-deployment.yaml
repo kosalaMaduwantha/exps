@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "gold.dashboardName" . }}
+spec:
+  replicas: {{ .Values.dashboard.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "gold.dashboardName" . }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "gold.dashboardName" . }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: dashboard
+          image: {{ printf "%s:%s" .Values.dashboard.image.repository (toString .Values.dashboard.image.tag) | quote }}
+          imagePullPolicy: {{ .Values.dashboard.image.pullPolicy }}
+          env:
+            - {name: GOLD_SERVING_STACK, value: "v2"}
+            - name: GOLD_API_URL
+              value: {{ printf "http://%s:8000" (include "gold.apiName" .) | quote }}
+          ports:
+            - {name: http, containerPort: 8501}
+          startupProbe:
+            {{- toYaml .Values.dashboard.probes.startup | nindent 12 }}
+          livenessProbe:
+            {{- toYaml .Values.dashboard.probes.liveness | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.dashboard.probes.readiness | nindent 12 }}
+          resources:
+            {{- toYaml .Values.dashboard.resources | nindent 12 }}

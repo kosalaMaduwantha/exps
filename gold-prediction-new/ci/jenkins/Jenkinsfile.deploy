@@ -1,0 +1,72 @@
+pipeline {
+    agent { label 'docker' }
+    tools { git 'Default' }
+    options { skipDefaultCheckout(true); disableConcurrentBuilds() }
+    parameters {
+        string(name: 'CHART_REPO', defaultValue: '', description: 'Chart Git repository URL')
+        string(name: 'CHART_BRANCH', defaultValue: 'main', description: 'Chart repository branch')
+        string(name: 'GIT_CREDS', defaultValue: '', description: 'Jenkins Git credential ID for chart repository')
+        string(name: 'CHART_PATH', defaultValue: 'gold-prediction', description: 'Chart path relative to chart repository root')
+        string(name: 'SUPERVISOR', defaultValue: '', description: 'Tanzu supervisor server')
+        string(name: 'CLUSTER_NAME', defaultValue: '', description: 'Tanzu cluster name')
+        string(name: 'CLUSTER_NAMESPACE', defaultValue: '', description: 'Supervisor cluster namespace')
+        string(name: 'NAMESPACE', defaultValue: '', description: 'Application namespace')
+        string(name: 'RELEASE_NAME', defaultValue: 'gold-prediction', description: 'Helm release')
+        string(name: 'HARBOR_HOST', defaultValue: 'pr-harbour.pabc.int', description: 'Harbor hostname and optional port')
+        string(name: 'API_TAG', defaultValue: '', description: 'Published API image tag')
+        string(name: 'DASHBOARD_TAG', defaultValue: '', description: 'Published dashboard image tag')
+        string(name: 'DEPLOY_TIMEOUT', defaultValue: '10m', description: 'Helm and rollout timeout')
+        string(name: 'VSPHERE_CREDENTIALS_ID', defaultValue: 'vsphere-login', description: 'Tanzu username/password credential ID')
+    }
+    stages {
+        stage('Clean workspace') { steps { cleanWs() } }
+        stage('Checkout pipeline repository') { steps { checkout scm } }
+        stage('Validate configuration') {
+            steps {
+                script {
+                    def required = ['CHART_REPO', 'CHART_BRANCH', 'GIT_CREDS', 'CHART_PATH', 'SUPERVISOR', 'CLUSTER_NAME', 'CLUSTER_NAMESPACE', 'NAMESPACE', 'RELEASE_NAME', 'HARBOR_HOST', 'API_TAG', 'DASHBOARD_TAG', 'DEPLOY_TIMEOUT', 'VSPHERE_CREDENTIALS_ID']
+                    required.each { key -> if (!params[key]?.trim()) { error("Set ${key}.") } }
+                    if (!(params.CHART_PATH ==~ /[A-Za-z0-9_.-]+(\/[A-Za-z0-9_.-]+)*/) || params.CHART_PATH.tokenize('/').contains('..')) { error('CHART_PATH must be a relative path inside the chart repository.') }
+                    if (!(params.API_TAG ==~ /[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}/) || !(params.DASHBOARD_TAG ==~ /[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}/)) { error('Invalid image tag.') }
+                    if (!(params.HARBOR_HOST ==~ /[A-Za-z0-9.-]+(:[0-9]+)?/)) { error('Invalid Harbor host.') }
+                    if (!(params.DEPLOY_TIMEOUT ==~ /[1-9][0-9]*[smh]/)) { error('DEPLOY_TIMEOUT must be a positive duration, such as 10m.') }
+                    env.CHART_DIR = "${pwd()}/helm/${params.CHART_PATH}"
+                    env.KUBECONFIG_DIR = "${pwd(tmp: true)}/tanzu-kube"
+                    env.KUBECONFIG = "${env.KUBECONFIG_DIR}/config"
+                    env.API_IMAGE = "${params.HARBOR_HOST}/gold-api"
+                    env.DASHBOARD_IMAGE = "${params.HARBOR_HOST}/gold-dashboard"
+                }
+            }
+        }
+        stage('Checkout Helm chart repo') {
+            steps {
+                dir('helm') {
+                    git branch: params.CHART_BRANCH, credentialsId: params.GIT_CREDS, url: params.CHART_REPO
+                    script { echo "Chart commit: ${sh(script: 'git rev-parse HEAD', returnStdout: true).trim()}" }
+                }
+            }
+        }
+        stage('Login to Tanzu cluster') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: params.VSPHERE_CREDENTIALS_ID, usernameVariable: 'VSPHERE_USER', passwordVariable: 'VSPHERE_PASS')]) {
+                    sh 'make tanzu-login'
+                }
+            }
+        }
+        stage('Lint and render chart') { steps { sh 'make helm-lint helm-render' } }
+        stage('Deploy using Helm') { steps { sh 'make helm-deploy' } }
+        stage('Verify deployment') { steps { sh 'make helm-verify' } }
+    }
+    post {
+        success { echo 'Deployment completed successfully.' }
+        failure { echo 'Deployment failed.' }
+        always {
+            script {
+                if (env.KUBECONFIG_DIR?.trim()) {
+                    dir(env.KUBECONFIG_DIR) { deleteDir() }
+                }
+            }
+            cleanWs(deleteDirs: true)
+        }
+    }
+}

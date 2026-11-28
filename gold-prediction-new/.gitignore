@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+.codebase-memory/
+*.egg-info/
+build/
+env/
+*.whl
+artifacts/_archive*
+artifacts/gru
+artifacts/lstm
+artifacts/xgboost
+artifacts/prophet
+data/_archive*
+data/raw

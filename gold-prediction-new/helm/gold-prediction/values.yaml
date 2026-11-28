@@ -1,0 +1,42 @@
+api:
+  image:
+    repository: gold-api
+    tag: local
+    pullPolicy: IfNotPresent
+  replicas: 1
+  resources: {}
+  probes:
+    startup:
+      httpGet: {path: /health, port: http}
+      periodSeconds: 10
+      failureThreshold: 30
+    liveness:
+      httpGet: {path: /health, port: http}
+      periodSeconds: 30
+    readiness:
+      httpGet: {path: /ready, port: http}
+      initialDelaySeconds: 10
+      periodSeconds: 60
+      timeoutSeconds: 60
+      failureThreshold: 3
+dashboard:
+  image:
+    repository: gold-dashboard
+    tag: local
+    pullPolicy: IfNotPresent
+  replicas: 1
+  resources: {}
+  probes:
+    startup:
+      httpGet: {path: /_stcore/health, port: http}
+      periodSeconds: 10
+      failureThreshold: 30
+    liveness:
+      httpGet: {path: /_stcore/health, port: http}
+      periodSeconds: 30
+    readiness:
+      httpGet: {path: /_stcore/health, port: http}
+      periodSeconds: 15
+runtime:
+  existingClaim: gold-runtime
+imagePullSecrets: []

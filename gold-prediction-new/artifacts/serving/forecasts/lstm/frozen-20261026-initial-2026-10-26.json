@@ -1,0 +1,2531 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "frozen-20261026-initial-2026-10-26",
+  "provenance": {
+    "schema_version": 1,
+    "model_id": "lstm",
+    "version": "initial-2026-10-26",
+    "recipe": "validated_daily",
+    "config_hash": "ca2ac44c2583d655c63583f06451934e9d17ed062ad2b70b225113d38b108909",
+    "data_hash": "8def8f47b89311a86ec05cd7a35ba26ed5c794a958107924fdceee1b16e12cfe",
+    "training_cutoff": "2026-10-26",
+    "assumptions": "Frozen published model with origin-held regressors. Inference prepared-data hash: c10a9633d7737a0b9363c409cd0a63f03b6447ba0a18816d8b224634123fb874. Model training-data hash: 8def8f47b89311a86ec05cd7a35ba26ed5c794a958107924fdceee1b16e12cfe. Prophet dates are model predictions; XGBoost, GRU, and LSTM intermediate dates are log-linear estimates between trained horizons.",
+    "created_at": "2026-11-16T04:10:19.142061Z"
+  },
+  "origin_date": "2026-10-26",
+  "origin_price": 4015.8,
+  "target_unit": "USD; quotation unit must be confirmed with source",
+  "points": [
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-02",
+      "horizon": 5,
+      "prediction": 4041.576714205742,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-24",
+      "horizon": 21,
+      "prediction": 4105.766453289986,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-21",
+      "horizon": 63,
+      "prediction": 4237.1585206031805,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-20",
+      "horizon": 126,
+      "prediction": 4822.598947262764,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-13",
+      "horizon": 252,
+      "prediction": 4772.927848505974,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    }
+  ],
+  "daily_points": [
+    {
+      "schema_version": 1,
+      "target_date": "2026-10-27",
+      "calendar_day": 1,
+      "prediction": 4019.472297840825,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-10-28",
+      "calendar_day": 2,
+      "prediction": 4023.1479538597127,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-10-29",
+      "calendar_day": 3,
+      "prediction": 4026.826971127576,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-10-30",
+      "calendar_day": 4,
+      "prediction": 4030.509352718156,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-10-31",
+      "calendar_day": 5,
+      "prediction": 4034.195101708001,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-01",
+      "calendar_day": 6,
+      "prediction": 4037.8842211764754,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-02",
+      "calendar_day": 7,
+      "prediction": 4041.576714205742,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-03",
+      "calendar_day": 8,
+      "prediction": 4044.47253891994,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-04",
+      "calendar_day": 9,
+      "prediction": 4047.370438517621,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-05",
+      "calendar_day": 10,
+      "prediction": 4050.270414485459,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-06",
+      "calendar_day": 11,
+      "prediction": 4053.172468311183,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-07",
+      "calendar_day": 12,
+      "prediction": 4056.0766014836113,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-08",
+      "calendar_day": 13,
+      "prediction": 4058.982815492606,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-09",
+      "calendar_day": 14,
+      "prediction": 4061.891111829105,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-10",
+      "calendar_day": 15,
+      "prediction": 4064.8014919851134,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-11",
+      "calendar_day": 16,
+      "prediction": 4067.713957453707,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-12",
+      "calendar_day": 17,
+      "prediction": 4070.628509729029,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-13",
+      "calendar_day": 18,
+      "prediction": 4073.545150306288,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-14",
+      "calendar_day": 19,
+      "prediction": 4076.463880681785,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-15",
+      "calendar_day": 20,
+      "prediction": 4079.384702352872,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-16",
+      "calendar_day": 21,
+      "prediction": 4082.3076168179778,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-17",
+      "calendar_day": 22,
+      "prediction": 4085.23262557661,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-18",
+      "calendar_day": 23,
+      "prediction": 4088.1597301293473,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-19",
+      "calendar_day": 24,
+      "prediction": 4091.088931977844,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-20",
+      "calendar_day": 25,
+      "prediction": 4094.020232624831,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-21",
+      "calendar_day": 26,
+      "prediction": 4096.953633574108,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-22",
+      "calendar_day": 27,
+      "prediction": 4099.889136330575,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-23",
+      "calendar_day": 28,
+      "prediction": 4102.826742400187,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-24",
+      "calendar_day": 29,
+      "prediction": 4105.766453289986,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-25",
+      "calendar_day": 30,
+      "prediction": 4107.996946481358,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-26",
+      "calendar_day": 31,
+      "prediction": 4110.228651407478,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-27",
+      "calendar_day": 32,
+      "prediction": 4112.461568726637,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-28",
+      "calendar_day": 33,
+      "prediction": 4114.695699097465,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-29",
+      "calendar_day": 34,
+      "prediction": 4116.93104317897,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-30",
+      "calendar_day": 35,
+      "prediction": 4119.167601630511,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-01",
+      "calendar_day": 36,
+      "prediction": 4121.4053751118045,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-02",
+      "calendar_day": 37,
+      "prediction": 4123.644364282925,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-03",
+      "calendar_day": 38,
+      "prediction": 4125.884569804317,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-04",
+      "calendar_day": 39,
+      "prediction": 4128.125992336755,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-05",
+      "calendar_day": 40,
+      "prediction": 4130.368632541401,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-06",
+      "calendar_day": 41,
+      "prediction": 4132.612491079764,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-07",
+      "calendar_day": 42,
+      "prediction": 4134.857568613715,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-08",
+      "calendar_day": 43,
+      "prediction": 4137.103865805484,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-09",
+      "calendar_day": 44,
+      "prediction": 4139.3513833176685,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-10",
+      "calendar_day": 45,
+      "prediction": 4141.600121813202,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-11",
+      "calendar_day": 46,
+      "prediction": 4143.850081955404,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-12",
+      "calendar_day": 47,
+      "prediction": 4146.101264407942,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-13",
+      "calendar_day": 48,
+      "prediction": 4148.353669834848,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-14",
+      "calendar_day": 49,
+      "prediction": 4150.607298900513,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-15",
+      "calendar_day": 50,
+      "prediction": 4152.8621522696985,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-16",
+      "calendar_day": 51,
+      "prediction": 4155.118230607501,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-17",
+      "calendar_day": 52,
+      "prediction": 4157.375534579403,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-18",
+      "calendar_day": 53,
+      "prediction": 4159.634064851241,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-19",
+      "calendar_day": 54,
+      "prediction": 4161.893822089215,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-20",
+      "calendar_day": 55,
+      "prediction": 4164.154806959882,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-21",
+      "calendar_day": 56,
+      "prediction": 4166.417020130173,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-22",
+      "calendar_day": 57,
+      "prediction": 4168.680462267358,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-23",
+      "calendar_day": 58,
+      "prediction": 4170.945134039091,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-24",
+      "calendar_day": 59,
+      "prediction": 4173.211036113381,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-25",
+      "calendar_day": 60,
+      "prediction": 4175.4781691586,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-26",
+      "calendar_day": 61,
+      "prediction": 4177.746533843493,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-27",
+      "calendar_day": 62,
+      "prediction": 4180.016130837143,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-28",
+      "calendar_day": 63,
+      "prediction": 4182.28696080902,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-29",
+      "calendar_day": 64,
+      "prediction": 4184.55902442895,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-30",
+      "calendar_day": 65,
+      "prediction": 4186.832322367122,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-12-31",
+      "calendar_day": 66,
+      "prediction": 4189.106855294092,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-01",
+      "calendar_day": 67,
+      "prediction": 4191.382623880784,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-02",
+      "calendar_day": 68,
+      "prediction": 4193.659628798468,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-03",
+      "calendar_day": 69,
+      "prediction": 4195.937870718796,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-04",
+      "calendar_day": 70,
+      "prediction": 4198.217350313784,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-05",
+      "calendar_day": 71,
+      "prediction": 4200.498068255806,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-06",
+      "calendar_day": 72,
+      "prediction": 4202.780025217608,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-07",
+      "calendar_day": 73,
+      "prediction": 4205.063221872303,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-08",
+      "calendar_day": 74,
+      "prediction": 4207.347658893352,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-09",
+      "calendar_day": 75,
+      "prediction": 4209.6333369546,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-10",
+      "calendar_day": 76,
+      "prediction": 4211.920256730255,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-11",
+      "calendar_day": 77,
+      "prediction": 4214.208418894888,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-12",
+      "calendar_day": 78,
+      "prediction": 4216.497824123438,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-13",
+      "calendar_day": 79,
+      "prediction": 4218.788473091217,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-14",
+      "calendar_day": 80,
+      "prediction": 4221.080366473883,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-15",
+      "calendar_day": 81,
+      "prediction": 4223.373504947483,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-16",
+      "calendar_day": 82,
+      "prediction": 4225.667889188422,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-17",
+      "calendar_day": 83,
+      "prediction": 4227.963519873475,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-18",
+      "calendar_day": 84,
+      "prediction": 4230.260397679784,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-19",
+      "calendar_day": 85,
+      "prediction": 4232.558523284863,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-20",
+      "calendar_day": 86,
+      "prediction": 4234.857897366579,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-21",
+      "calendar_day": 87,
+      "prediction": 4237.1585206031805,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-22",
+      "calendar_day": 88,
+      "prediction": 4243.324502398753,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-23",
+      "calendar_day": 89,
+      "prediction": 4249.499457031031,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-24",
+      "calendar_day": 90,
+      "prediction": 4255.6833975574245,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-25",
+      "calendar_day": 91,
+      "prediction": 4261.876337054368,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-26",
+      "calendar_day": 92,
+      "prediction": 4268.078288617303,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-27",
+      "calendar_day": 93,
+      "prediction": 4274.289265360731,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-28",
+      "calendar_day": 94,
+      "prediction": 4280.509280418237,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-29",
+      "calendar_day": 95,
+      "prediction": 4286.738346942536,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-30",
+      "calendar_day": 96,
+      "prediction": 4292.97647810546,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-31",
+      "calendar_day": 97,
+      "prediction": 4299.2236870980205,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-01",
+      "calendar_day": 98,
+      "prediction": 4305.479987130414,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-02",
+      "calendar_day": 99,
+      "prediction": 4311.745391432083,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-03",
+      "calendar_day": 100,
+      "prediction": 4318.019913251703,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-04",
+      "calendar_day": 101,
+      "prediction": 4324.303565857231,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-05",
+      "calendar_day": 102,
+      "prediction": 4330.596362535929,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-06",
+      "calendar_day": 103,
+      "prediction": 4336.898316594416,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-07",
+      "calendar_day": 104,
+      "prediction": 4343.20944135865,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-08",
+      "calendar_day": 105,
+      "prediction": 4349.529750173992,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-09",
+      "calendar_day": 106,
+      "prediction": 4355.859256405223,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-10",
+      "calendar_day": 107,
+      "prediction": 4362.197973436563,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-11",
+      "calendar_day": 108,
+      "prediction": 4368.545914671733,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-12",
+      "calendar_day": 109,
+      "prediction": 4374.903093533937,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-13",
+      "calendar_day": 110,
+      "prediction": 4381.26952346592,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-14",
+      "calendar_day": 111,
+      "prediction": 4387.645217929979,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-15",
+      "calendar_day": 112,
+      "prediction": 4394.030190408028,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-16",
+      "calendar_day": 113,
+      "prediction": 4400.424454401576,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-17",
+      "calendar_day": 114,
+      "prediction": 4406.828023431786,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-18",
+      "calendar_day": 115,
+      "prediction": 4413.240911039492,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-19",
+      "calendar_day": 116,
+      "prediction": 4419.663130785254,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-20",
+      "calendar_day": 117,
+      "prediction": 4426.094696249344,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-21",
+      "calendar_day": 118,
+      "prediction": 4432.5356210318,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-22",
+      "calendar_day": 119,
+      "prediction": 4438.985918752448,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-23",
+      "calendar_day": 120,
+      "prediction": 4445.445603050956,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-24",
+      "calendar_day": 121,
+      "prediction": 4451.914687586814,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-25",
+      "calendar_day": 122,
+      "prediction": 4458.393186039402,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-26",
+      "calendar_day": 123,
+      "prediction": 4464.881112108003,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-27",
+      "calendar_day": 124,
+      "prediction": 4471.378479511831,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-02-28",
+      "calendar_day": 125,
+      "prediction": 4477.885301990084,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-01",
+      "calendar_day": 126,
+      "prediction": 4484.401593301932,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-02",
+      "calendar_day": 127,
+      "prediction": 4490.927367226575,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-03",
+      "calendar_day": 128,
+      "prediction": 4497.462637563257,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-04",
+      "calendar_day": 129,
+      "prediction": 4504.007418131328,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-05",
+      "calendar_day": 130,
+      "prediction": 4510.561722770221,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-06",
+      "calendar_day": 131,
+      "prediction": 4517.125565339521,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-07",
+      "calendar_day": 132,
+      "prediction": 4523.698959718969,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-08",
+      "calendar_day": 133,
+      "prediction": 4530.281919808529,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-09",
+      "calendar_day": 134,
+      "prediction": 4536.874459528372,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-10",
+      "calendar_day": 135,
+      "prediction": 4543.47659281893,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-11",
+      "calendar_day": 136,
+      "prediction": 4550.088333640915,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-12",
+      "calendar_day": 137,
+      "prediction": 4556.709695975378,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-13",
+      "calendar_day": 138,
+      "prediction": 4563.340693823693,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-14",
+      "calendar_day": 139,
+      "prediction": 4569.981341207616,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-15",
+      "calendar_day": 140,
+      "prediction": 4576.631652169298,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-16",
+      "calendar_day": 141,
+      "prediction": 4583.291640771352,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-17",
+      "calendar_day": 142,
+      "prediction": 4589.961321096828,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-18",
+      "calendar_day": 143,
+      "prediction": 4596.64070724928,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-19",
+      "calendar_day": 144,
+      "prediction": 4603.329813352785,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-20",
+      "calendar_day": 145,
+      "prediction": 4610.028653551964,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-21",
+      "calendar_day": 146,
+      "prediction": 4616.737242012048,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-22",
+      "calendar_day": 147,
+      "prediction": 4623.455592918856,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-23",
+      "calendar_day": 148,
+      "prediction": 4630.183720478859,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-24",
+      "calendar_day": 149,
+      "prediction": 4636.921638919193,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-25",
+      "calendar_day": 150,
+      "prediction": 4643.6693624877225,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-26",
+      "calendar_day": 151,
+      "prediction": 4650.42690545302,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-27",
+      "calendar_day": 152,
+      "prediction": 4657.194282104431,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-28",
+      "calendar_day": 153,
+      "prediction": 4663.971506752088,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-29",
+      "calendar_day": 154,
+      "prediction": 4670.7585937269705,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-30",
+      "calendar_day": 155,
+      "prediction": 4677.555557380889,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-03-31",
+      "calendar_day": 156,
+      "prediction": 4684.362412086547,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-01",
+      "calendar_day": 157,
+      "prediction": 4691.179172237555,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-02",
+      "calendar_day": 158,
+      "prediction": 4698.005852248493,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-03",
+      "calendar_day": 159,
+      "prediction": 4704.842466554896,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-04",
+      "calendar_day": 160,
+      "prediction": 4711.689029613312,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-05",
+      "calendar_day": 161,
+      "prediction": 4718.545555901324,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-06",
+      "calendar_day": 162,
+      "prediction": 4725.412059917578,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-07",
+      "calendar_day": 163,
+      "prediction": 4732.288556181843,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-08",
+      "calendar_day": 164,
+      "prediction": 4739.175059234992,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-09",
+      "calendar_day": 165,
+      "prediction": 4746.0715836390655,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-10",
+      "calendar_day": 166,
+      "prediction": 4752.978143977289,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-11",
+      "calendar_day": 167,
+      "prediction": 4759.894754854133,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-12",
+      "calendar_day": 168,
+      "prediction": 4766.821430895295,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-13",
+      "calendar_day": 169,
+      "prediction": 4773.758186747766,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-14",
+      "calendar_day": 170,
+      "prediction": 4780.7050370798415,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-15",
+      "calendar_day": 171,
+      "prediction": 4787.661996581191,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-16",
+      "calendar_day": 172,
+      "prediction": 4794.629079962831,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-17",
+      "calendar_day": 173,
+      "prediction": 4801.6063019571975,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-18",
+      "calendar_day": 174,
+      "prediction": 4808.593677318155,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-19",
+      "calendar_day": 175,
+      "prediction": 4815.591220821064,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-20",
+      "calendar_day": 176,
+      "prediction": 4822.598947262764,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-21",
+      "calendar_day": 177,
+      "prediction": 4822.315270001779,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-22",
+      "calendar_day": 178,
+      "prediction": 4822.031609427406,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-23",
+      "calendar_day": 179,
+      "prediction": 4821.747965538644,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-24",
+      "calendar_day": 180,
+      "prediction": 4821.464338334522,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-25",
+      "calendar_day": 181,
+      "prediction": 4821.180727814056,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-26",
+      "calendar_day": 182,
+      "prediction": 4820.897133976276,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-27",
+      "calendar_day": 183,
+      "prediction": 4820.613556820181,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-28",
+      "calendar_day": 184,
+      "prediction": 4820.3299963448,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-29",
+      "calendar_day": 185,
+      "prediction": 4820.046452549159,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-30",
+      "calendar_day": 186,
+      "prediction": 4819.762925432261,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-01",
+      "calendar_day": 187,
+      "prediction": 4819.479414993133,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-02",
+      "calendar_day": 188,
+      "prediction": 4819.195921230794,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-03",
+      "calendar_day": 189,
+      "prediction": 4818.912444144271,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-04",
+      "calendar_day": 190,
+      "prediction": 4818.628983732568,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-05",
+      "calendar_day": 191,
+      "prediction": 4818.34553999471,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-06",
+      "calendar_day": 192,
+      "prediction": 4818.062112929717,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-07",
+      "calendar_day": 193,
+      "prediction": 4817.778702536618,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-08",
+      "calendar_day": 194,
+      "prediction": 4817.495308814414,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-09",
+      "calendar_day": 195,
+      "prediction": 4817.211931762134,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-10",
+      "calendar_day": 196,
+      "prediction": 4816.928571378805,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-11",
+      "calendar_day": 197,
+      "prediction": 4816.645227663429,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-12",
+      "calendar_day": 198,
+      "prediction": 4816.361900615036,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-13",
+      "calendar_day": 199,
+      "prediction": 4816.078590232644,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-14",
+      "calendar_day": 200,
+      "prediction": 4815.795296515282,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-15",
+      "calendar_day": 201,
+      "prediction": 4815.512019461952,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-16",
+      "calendar_day": 202,
+      "prediction": 4815.228759071682,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-17",
+      "calendar_day": 203,
+      "prediction": 4814.945515343502,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-18",
+      "calendar_day": 204,
+      "prediction": 4814.662288276413,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-19",
+      "calendar_day": 205,
+      "prediction": 4814.379077869445,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-20",
+      "calendar_day": 206,
+      "prediction": 4814.095884121617,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-21",
+      "calendar_day": 207,
+      "prediction": 4813.812707031958,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-22",
+      "calendar_day": 208,
+      "prediction": 4813.529546599471,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-23",
+      "calendar_day": 209,
+      "prediction": 4813.246402823184,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-24",
+      "calendar_day": 210,
+      "prediction": 4812.963275702119,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-25",
+      "calendar_day": 211,
+      "prediction": 4812.680165235303,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-26",
+      "calendar_day": 212,
+      "prediction": 4812.39707142174,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-27",
+      "calendar_day": 213,
+      "prediction": 4812.1139942604605,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-28",
+      "calendar_day": 214,
+      "prediction": 4811.830933750491,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-29",
+      "calendar_day": 215,
+      "prediction": 4811.547889890835,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-30",
+      "calendar_day": 216,
+      "prediction": 4811.264862680524,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-05-31",
+      "calendar_day": 217,
+      "prediction": 4810.981852118576,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-01",
+      "calendar_day": 218,
+      "prediction": 4810.698858204022,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-02",
+      "calendar_day": 219,
+      "prediction": 4810.415880935865,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-03",
+      "calendar_day": 220,
+      "prediction": 4810.132920313135,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-04",
+      "calendar_day": 221,
+      "prediction": 4809.849976334861,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-05",
+      "calendar_day": 222,
+      "prediction": 4809.567049000047,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-06",
+      "calendar_day": 223,
+      "prediction": 4809.284138307721,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-07",
+      "calendar_day": 224,
+      "prediction": 4809.001244256906,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-08",
+      "calendar_day": 225,
+      "prediction": 4808.718366846631,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-09",
+      "calendar_day": 226,
+      "prediction": 4808.435506075901,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-10",
+      "calendar_day": 227,
+      "prediction": 4808.152661943744,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-11",
+      "calendar_day": 228,
+      "prediction": 4807.869834449181,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-12",
+      "calendar_day": 229,
+      "prediction": 4807.587023591244,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-13",
+      "calendar_day": 230,
+      "prediction": 4807.304229368937,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-14",
+      "calendar_day": 231,
+      "prediction": 4807.021451781288,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-15",
+      "calendar_day": 232,
+      "prediction": 4806.73869082733,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-16",
+      "calendar_day": 233,
+      "prediction": 4806.455946506065,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-17",
+      "calendar_day": 234,
+      "prediction": 4806.173218816523,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-18",
+      "calendar_day": 235,
+      "prediction": 4805.890507757728,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-19",
+      "calendar_day": 236,
+      "prediction": 4805.607813328708,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-20",
+      "calendar_day": 237,
+      "prediction": 4805.32513552847,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-21",
+      "calendar_day": 238,
+      "prediction": 4805.042474356042,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-22",
+      "calendar_day": 239,
+      "prediction": 4804.759829810456,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-23",
+      "calendar_day": 240,
+      "prediction": 4804.477201890716,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-24",
+      "calendar_day": 241,
+      "prediction": 4804.194590595853,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-25",
+      "calendar_day": 242,
+      "prediction": 4803.911995924889,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-26",
+      "calendar_day": 243,
+      "prediction": 4803.629417876855,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-27",
+      "calendar_day": 244,
+      "prediction": 4803.346856450756,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-28",
+      "calendar_day": 245,
+      "prediction": 4803.064311645622,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-29",
+      "calendar_day": 246,
+      "prediction": 4802.781783460477,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-06-30",
+      "calendar_day": 247,
+      "prediction": 4802.4992718943495,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-01",
+      "calendar_day": 248,
+      "prediction": 4802.216776946247,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-02",
+      "calendar_day": 249,
+      "prediction": 4801.9342986152,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-03",
+      "calendar_day": 250,
+      "prediction": 4801.651836900239,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-04",
+      "calendar_day": 251,
+      "prediction": 4801.369391800369,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-05",
+      "calendar_day": 252,
+      "prediction": 4801.086963314623,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-06",
+      "calendar_day": 253,
+      "prediction": 4800.804551442023,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-07",
+      "calendar_day": 254,
+      "prediction": 4800.5221561816,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-08",
+      "calendar_day": 255,
+      "prediction": 4800.239777532359,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-09",
+      "calendar_day": 256,
+      "prediction": 4799.9574154933325,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-10",
+      "calendar_day": 257,
+      "prediction": 4799.675070063552,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-11",
+      "calendar_day": 258,
+      "prediction": 4799.392741242024,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-12",
+      "calendar_day": 259,
+      "prediction": 4799.110429027778,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-13",
+      "calendar_day": 260,
+      "prediction": 4798.828133419839,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-14",
+      "calendar_day": 261,
+      "prediction": 4798.545854417238,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-15",
+      "calendar_day": 262,
+      "prediction": 4798.2635920189805,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-16",
+      "calendar_day": 263,
+      "prediction": 4797.9813462241,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-17",
+      "calendar_day": 264,
+      "prediction": 4797.699117031619,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-18",
+      "calendar_day": 265,
+      "prediction": 4797.416904440569,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-19",
+      "calendar_day": 266,
+      "prediction": 4797.134708449957,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-20",
+      "calendar_day": 267,
+      "prediction": 4796.852529058814,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-21",
+      "calendar_day": 268,
+      "prediction": 4796.570366266174,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-22",
+      "calendar_day": 269,
+      "prediction": 4796.288220071042,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-23",
+      "calendar_day": 270,
+      "prediction": 4796.0060904724505,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-24",
+      "calendar_day": 271,
+      "prediction": 4795.723977469424,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-25",
+      "calendar_day": 272,
+      "prediction": 4795.441881060994,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-26",
+      "calendar_day": 273,
+      "prediction": 4795.159801246168,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-27",
+      "calendar_day": 274,
+      "prediction": 4794.877738023978,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-28",
+      "calendar_day": 275,
+      "prediction": 4794.595691393456,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-29",
+      "calendar_day": 276,
+      "prediction": 4794.31366135361,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-30",
+      "calendar_day": 277,
+      "prediction": 4794.031647903472,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-07-31",
+      "calendar_day": 278,
+      "prediction": 4793.749651042067,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-01",
+      "calendar_day": 279,
+      "prediction": 4793.467670768426,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-02",
+      "calendar_day": 280,
+      "prediction": 4793.185707081558,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-03",
+      "calendar_day": 281,
+      "prediction": 4792.903759980495,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-04",
+      "calendar_day": 282,
+      "prediction": 4792.6218294642695,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-05",
+      "calendar_day": 283,
+      "prediction": 4792.33991553189,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-06",
+      "calendar_day": 284,
+      "prediction": 4792.058018182389,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-07",
+      "calendar_day": 285,
+      "prediction": 4791.776137414791,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-08",
+      "calendar_day": 286,
+      "prediction": 4791.494273228129,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-09",
+      "calendar_day": 287,
+      "prediction": 4791.212425621411,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-10",
+      "calendar_day": 288,
+      "prediction": 4790.930594593669,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-11",
+      "calendar_day": 289,
+      "prediction": 4790.64878014393,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-12",
+      "calendar_day": 290,
+      "prediction": 4790.366982271225,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-13",
+      "calendar_day": 291,
+      "prediction": 4790.085200974565,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-14",
+      "calendar_day": 292,
+      "prediction": 4789.80343625298,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-15",
+      "calendar_day": 293,
+      "prediction": 4789.521688105505,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-16",
+      "calendar_day": 294,
+      "prediction": 4789.239956531148,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-17",
+      "calendar_day": 295,
+      "prediction": 4788.958241528943,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-18",
+      "calendar_day": 296,
+      "prediction": 4788.676543097915,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-19",
+      "calendar_day": 297,
+      "prediction": 4788.394861237098,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-20",
+      "calendar_day": 298,
+      "prediction": 4788.1131959455,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-21",
+      "calendar_day": 299,
+      "prediction": 4787.831547222154,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-22",
+      "calendar_day": 300,
+      "prediction": 4787.549915066094,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-23",
+      "calendar_day": 301,
+      "prediction": 4787.268299476331,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-24",
+      "calendar_day": 302,
+      "prediction": 4786.986700451896,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-25",
+      "calendar_day": 303,
+      "prediction": 4786.705117991816,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-26",
+      "calendar_day": 304,
+      "prediction": 4786.423552095125,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-27",
+      "calendar_day": 305,
+      "prediction": 4786.142002760832,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-28",
+      "calendar_day": 306,
+      "prediction": 4785.860469987971,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-29",
+      "calendar_day": 307,
+      "prediction": 4785.578953775566,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-30",
+      "calendar_day": 308,
+      "prediction": 4785.297454122655,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-08-31",
+      "calendar_day": 309,
+      "prediction": 4785.015971028244,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-01",
+      "calendar_day": 310,
+      "prediction": 4784.734504491369,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-02",
+      "calendar_day": 311,
+      "prediction": 4784.453054511064,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-03",
+      "calendar_day": 312,
+      "prediction": 4784.171621086338,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-04",
+      "calendar_day": 313,
+      "prediction": 4783.890204216225,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-05",
+      "calendar_day": 314,
+      "prediction": 4783.608803899753,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-06",
+      "calendar_day": 315,
+      "prediction": 4783.327420135956,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-07",
+      "calendar_day": 316,
+      "prediction": 4783.046052923843,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-08",
+      "calendar_day": 317,
+      "prediction": 4782.764702262449,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-09",
+      "calendar_day": 318,
+      "prediction": 4782.483368150808,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-10",
+      "calendar_day": 319,
+      "prediction": 4782.202050587931,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-11",
+      "calendar_day": 320,
+      "prediction": 4781.920749572852,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-12",
+      "calendar_day": 321,
+      "prediction": 4781.639465104599,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-13",
+      "calendar_day": 322,
+      "prediction": 4781.358197182207,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-14",
+      "calendar_day": 323,
+      "prediction": 4781.076945804683,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-15",
+      "calendar_day": 324,
+      "prediction": 4780.795710971066,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-16",
+      "calendar_day": 325,
+      "prediction": 4780.5144926803805,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-17",
+      "calendar_day": 326,
+      "prediction": 4780.233290931663,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-18",
+      "calendar_day": 327,
+      "prediction": 4779.952105723923,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-19",
+      "calendar_day": 328,
+      "prediction": 4779.670937056196,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-20",
+      "calendar_day": 329,
+      "prediction": 4779.389784927517,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-21",
+      "calendar_day": 330,
+      "prediction": 4779.1086493368975,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-22",
+      "calendar_day": 331,
+      "prediction": 4778.827530283372,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-23",
+      "calendar_day": 332,
+      "prediction": 4778.5464277659685,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-24",
+      "calendar_day": 333,
+      "prediction": 4778.265341783722,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-25",
+      "calendar_day": 334,
+      "prediction": 4777.984272335644,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-26",
+      "calendar_day": 335,
+      "prediction": 4777.7032194207695,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-27",
+      "calendar_day": 336,
+      "prediction": 4777.422183038135,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-28",
+      "calendar_day": 337,
+      "prediction": 4777.14116318675,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-29",
+      "calendar_day": 338,
+      "prediction": 4776.860159865652,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-09-30",
+      "calendar_day": 339,
+      "prediction": 4776.579173073868,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-01",
+      "calendar_day": 340,
+      "prediction": 4776.298202810434,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-02",
+      "calendar_day": 341,
+      "prediction": 4776.017249074362,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-03",
+      "calendar_day": 342,
+      "prediction": 4775.736311864686,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-04",
+      "calendar_day": 343,
+      "prediction": 4775.455391180436,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-05",
+      "calendar_day": 344,
+      "prediction": 4775.174487020648,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-06",
+      "calendar_day": 345,
+      "prediction": 4774.893599384332,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-07",
+      "calendar_day": 346,
+      "prediction": 4774.612728270525,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-08",
+      "calendar_day": 347,
+      "prediction": 4774.331873678263,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-09",
+      "calendar_day": 348,
+      "prediction": 4774.05103560656,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-10",
+      "calendar_day": 349,
+      "prediction": 4773.770214054449,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-11",
+      "calendar_day": 350,
+      "prediction": 4773.48940902096,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-12",
+      "calendar_day": 351,
+      "prediction": 4773.20862050513,
+      "method": "log_linear_between_model_horizons"
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-13",
+      "calendar_day": 352,
+      "prediction": 4772.927848505974,
+      "method": "log_linear_between_model_horizons"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "aggregation": "mean_log_return",
+  "config": {
+    "lookback": 20,
+    "leads": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "checkpoints": [
+      1,
+      5,
+      10,
+      21
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "validation_steps": 360,
+    "inner_splits": 3,
+    "stride": 5,
+    "max_epochs": 40,
+    "patience": 8,
+    "minimum_coverage": 0.6,
+    "minimum_distinct": 3,
+    "tie_tolerance": 0.001,
+    "importance_repeats": 5,
+    "smoke": false
+  },
+  "members": [
+    {
+      "seed": 42,
+      "network": "network_seed_42.keras",
+      "preprocessing": "preprocessing_seed_42.joblib"
+    },
+    {
+      "seed": 43,
+      "network": "network_seed_43.keras",
+      "preprocessing": "preprocessing_seed_43.joblib"
+    },
+    {
+      "seed": 44,
+      "network": "network_seed_44.keras",
+      "preprocessing": "preprocessing_seed_44.joblib"
+    }
+  ]
+}

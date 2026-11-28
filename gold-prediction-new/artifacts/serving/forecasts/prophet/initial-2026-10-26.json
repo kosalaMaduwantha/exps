@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "initial-2026-10-26",
+  "provenance": {
+    "schema_version": 1,
+    "model_id": "prophet",
+    "version": "initial-2026-10-26",
+    "recipe": "validated_daily",
+    "config_hash": "ca2ac44c2583d655c63583f06451934e9d17ed062ad2b70b225113d38b108909",
+    "data_hash": "8def8f47b89311a86ec05cd7a35ba26ed5c794a958107924fdceee1b16e12cfe",
+    "training_cutoff": "2026-10-26",
+    "assumptions": "Notebook-generated anchored auxiliary regressor paths.",
+    "created_at": "2026-11-05T03:32:30.258510Z"
+  },
+  "origin_date": "2026-10-26",
+  "origin_price": 4015.8,
+  "target_unit": "USD; quotation unit must be confirmed with source",
+  "points": [
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-02",
+      "horizon": 5,
+      "prediction": 4643.13471382483,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2026-11-24",
+      "horizon": 21,
+      "prediction": 4688.857559988874,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-01-21",
+      "horizon": 63,
+      "prediction": 5099.138563978804,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-04-20",
+      "horizon": 126,
+      "prediction": 5601.377061292125,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    },
+    {
+      "schema_version": 1,
+      "target_date": "2027-10-13",
+      "horizon": 252,
+      "prediction": 6127.973774504777,
+      "lower": null,
+      "upper": null,
+      "interval_level": null
+    }
+  ]
+}

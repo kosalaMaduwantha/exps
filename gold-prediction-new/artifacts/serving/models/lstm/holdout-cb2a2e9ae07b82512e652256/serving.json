@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "model_id": "lstm",
+  "version": "holdout-cb2a2e9ae07b82512e652256",
+  "recipe": "validated_daily",
+  "training_cutoff": "2024-11-19",
+  "horizons": [
+    5,
+    21,
+    63,
+    126,
+    252
+  ],
+  "feature_columns": [
+    "gold_latest",
+    "gold_missing",
+    "gold_ret_5",
+    "gold_ret_20",
+    "gold_vol_20",
+    "year_sin",
+    "year_cos",
+    "weekday",
+    "dxy",
+    "fed",
+    "yield10",
+    "cpi_yoy",
+    "cpi_mom",
+    "gpr_ma7",
+    "gpr_acts_ma7",
+    "gpr_threats_ma7",
+    "brent_spot",
+    "wti",
+    "yield_spread",
+    "dxy_age_days",
+    "gpr_ma7_age_days",
+    "wti_missing"
+  ],
+  "external_regressors": [
+    {
+      "schema_version": 1,
+      "name": "dxy",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "fed",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "yield10",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "cpi_yoy",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "cpi_mom",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "gpr_ma7",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "gpr_acts_ma7",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "gpr_threats_ma7",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "brent_spot",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "wti",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "yield_spread",
+      "description": "Origin-time value or deterministic calendar feature; see README and availability table.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "dxy_age_days",
+      "description": "Calendar days since the latest source observation; unavailable until assumed release.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "gpr_ma7_age_days",
+      "description": "Calendar days since the latest source observation; unavailable until assumed release.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    },
+    {
+      "schema_version": 1,
+      "name": "wti_missing",
+      "description": "Indicator: source value unavailable at this origin.",
+      "unit": null,
+      "numeric_type": "float",
+      "required": true
+    }
+  ],
+  "currency": "USD",
+  "target_unit": "USD; quotation unit must be confirmed with source",
+  "calendar": "weekday_grid",
+  "lookback": 60,
+  "config_hash": "51aa472ff660166623eea635354adfb5404dcde07efc0f3286354c653a42ed3d",
+  "data_hash": "108cf7c60544dca5e235391fa56188d31cfcbf08343fd908ef95fad87551cb01",
+  "interval_support": false,
+  "regressor_mode": "origin_held"
+}

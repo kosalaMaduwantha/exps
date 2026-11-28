@@ -1,0 +1,15 @@
+series,frequency,lag,staleness_limit_calendar_days,availability_status,warning,historical_vintages_verified
+brent,daily,1,10,assumed; historical vintages unavailable,,False
+wti,daily,1,10,assumed; historical vintages unavailable,,False
+brent_spot,daily,1,10,assumed; historical vintages unavailable,,False
+yield10,daily,1,10,assumed; historical vintages unavailable,,False
+dxy,monthly,1,65,assumed; historical vintages unavailable,Monthly input: limited updates within a 21-weekday forecast horizon.,False
+fed,monthly,7,75,assumed; historical vintages unavailable,Monthly input: limited updates within a 21-weekday forecast horizon.,False
+cpi_yoy,monthly,15,80,assumed; historical vintages unavailable,Monthly input: limited updates within a 21-weekday forecast horizon.,False
+cpi_mom,monthly,15,80,assumed; historical vintages unavailable,Monthly input: limited updates within a 21-weekday forecast horizon.,False
+gpr,calendar_daily,7,20,assumed; historical vintages unavailable,,False
+gpr_ma7,calendar_daily,7,20,assumed; historical vintages unavailable,,False
+gpr_acts,calendar_daily,7,20,assumed; historical vintages unavailable,,False
+gpr_acts_ma7,calendar_daily,7,20,assumed; historical vintages unavailable,,False
+gpr_threats,calendar_daily,7,20,assumed; historical vintages unavailable,,False
+gpr_threats_ma7,calendar_daily,7,20,assumed; historical vintages unavailable,,False
