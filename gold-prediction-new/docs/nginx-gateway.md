@@ -475,6 +475,10 @@ java -jar jenkins-cli.jar -s http://localhost:8080 -auth admin:admin \
 `SERVICE_TYPE=ClusterIP` is important; otherwise the pipeline's `--set` overrides the
 values file and re-exposes the Services as NodePorts.
 
+This path was validated as `gold-deploy-local` #5: pipeline SUCCESS, Helm revision 7,
+Gateway `PROGRAMMED=True`, both HTTPRoutes `Accepted=True`/`ResolvedRefs=True`, and
+API/dashboard 200 through the Gateway.
+
 ### 6. Cleanup
 
 Remove only the gateway components when you want to go back to NodePort/port-forward:

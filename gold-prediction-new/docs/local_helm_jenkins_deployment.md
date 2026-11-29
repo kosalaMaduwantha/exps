@@ -10,6 +10,7 @@ Validated on 2026-11-29 with:
 - Helm v3.19.0 (host also has Helm v4.2.2; the chart is Helm 3 compatible)
 - Harbor v2.15.5 on HTTP port 80
 - Jenkins 2.541.3 in a Docker container
+- NGINX Gateway Fabric 2.9.1 with Gateway API v1.7.0
 - Release `gold-prediction` in namespace `gold`
 
 ## What is running
@@ -51,6 +52,7 @@ At the time of the earlier NodePort validation these were `32045` (API) and `307
 
 ```text
 helm/gold-prediction/              Helm chart (API + dashboard)
+helm/gold-prediction/values-minikube-gateway.yaml  Local NGINX Gateway example
 k8s/storage.yaml                   2 GiB ReadWriteOnce runtime PVC
 docs/container_deployment.md       Runtime bundle contents and loader commands
 Dockerfile.api                     API image
@@ -445,6 +447,11 @@ Validated results:
 - `gold-api-build` #3 — SUCCESS (pushed `gold-api:<commit>`)
 - `gold-dashboard-build` #1 — SUCCESS
 - `gold-deploy-local` #2 — SUCCESS (Helm revision 3, both rollouts ready, `helm test` Succeeded)
+- `gold-deploy-local` #5 — SUCCESS with
+  `HELM_VALUES=helm/gold-prediction/values-minikube-gateway.yaml` and
+  `SERVICE_TYPE=ClusterIP` (Helm revision 7, Gateway `PROGRAMMED=True`, both
+  HTTPRoutes `Accepted=True`/`ResolvedRefs=True`, API/dashboard 200 through the Gateway,
+  unknown host 404, `helm test` Succeeded)
 
 ## Troubleshooting
 

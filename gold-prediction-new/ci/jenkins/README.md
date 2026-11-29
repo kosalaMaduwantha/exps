@@ -54,3 +54,13 @@ Quick job list:
 - `gold-dashboard-build`
 - `gold-deploy-local` (build both, push, create pull secret, Helm install, verify,
   `helm test`, print access URLs)
+
+`gold-deploy-local` accepts `HELM_VALUES` for an extra values file and `SERVICE_TYPE`.
+To deploy the local gateway example:
+
+```bash
+java -jar jenkins-cli.jar -s http://localhost:8080 -auth admin:admin \
+  build gold-deploy-local -f \
+  -p HELM_VALUES=helm/gold-prediction/values-minikube-gateway.yaml \
+  -p SERVICE_TYPE=ClusterIP
+```
