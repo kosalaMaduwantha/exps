@@ -1,7 +1,10 @@
 pipeline {
-    agent { label 'docker' }
-    tools { git 'Default' }
-    options { skipDefaultCheckout(true); disableConcurrentBuilds() }
+    agent any
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
     parameters {
         string(name: 'CHART_REPO', defaultValue: '', description: 'Chart Git repository URL')
         string(name: 'CHART_BRANCH', defaultValue: 'main', description: 'Chart repository branch')
@@ -13,8 +16,12 @@ pipeline {
         string(name: 'NAMESPACE', defaultValue: '', description: 'Application namespace')
         string(name: 'RELEASE_NAME', defaultValue: 'gold-prediction', description: 'Helm release')
         string(name: 'HARBOR_HOST', defaultValue: 'pr-harbour.pabc.int', description: 'Harbor hostname and optional port')
+        string(name: 'HARBOR_PROJECT', defaultValue: 'gold-prediction', description: 'Harbor project containing the images')
         string(name: 'API_TAG', defaultValue: '', description: 'Published API image tag')
         string(name: 'DASHBOARD_TAG', defaultValue: '', description: 'Published dashboard image tag')
+        string(name: 'RUNTIME_CLAIM', defaultValue: 'gold-runtime', description: 'Existing runtime PVC')
+        string(name: 'IMAGE_PULL_SECRET', defaultValue: 'harbor-pull', description: 'Existing image pull secret; leave empty to omit')
+        string(name: 'HELM_VALUES', defaultValue: '', description: 'Optional values file path inside the chart repository')
         string(name: 'DEPLOY_TIMEOUT', defaultValue: '10m', description: 'Helm and rollout timeout')
         string(name: 'VSPHERE_CREDENTIALS_ID', defaultValue: 'vsphere-login', description: 'Tanzu username/password credential ID')
     }
@@ -24,17 +31,23 @@ pipeline {
         stage('Validate configuration') {
             steps {
                 script {
-                    def required = ['CHART_REPO', 'CHART_BRANCH', 'GIT_CREDS', 'CHART_PATH', 'SUPERVISOR', 'CLUSTER_NAME', 'CLUSTER_NAMESPACE', 'NAMESPACE', 'RELEASE_NAME', 'HARBOR_HOST', 'API_TAG', 'DASHBOARD_TAG', 'DEPLOY_TIMEOUT', 'VSPHERE_CREDENTIALS_ID']
+                    def required = ['CHART_REPO', 'CHART_BRANCH', 'GIT_CREDS', 'CHART_PATH', 'SUPERVISOR', 'CLUSTER_NAME', 'CLUSTER_NAMESPACE', 'NAMESPACE', 'RELEASE_NAME', 'HARBOR_HOST', 'HARBOR_PROJECT', 'API_TAG', 'DASHBOARD_TAG', 'DEPLOY_TIMEOUT', 'VSPHERE_CREDENTIALS_ID']
                     required.each { key -> if (!params[key]?.trim()) { error("Set ${key}.") } }
                     if (!(params.CHART_PATH ==~ /[A-Za-z0-9_.-]+(\/[A-Za-z0-9_.-]+)*/) || params.CHART_PATH.tokenize('/').contains('..')) { error('CHART_PATH must be a relative path inside the chart repository.') }
+                    if (!(params.HARBOR_PROJECT ==~ /[a-z0-9][a-z0-9._-]*/)) { error('HARBOR_PROJECT must be a valid Harbor project name.') }
                     if (!(params.API_TAG ==~ /[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}/) || !(params.DASHBOARD_TAG ==~ /[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}/)) { error('Invalid image tag.') }
                     if (!(params.HARBOR_HOST ==~ /[A-Za-z0-9.-]+(:[0-9]+)?/)) { error('Invalid Harbor host.') }
                     if (!(params.DEPLOY_TIMEOUT ==~ /[1-9][0-9]*[smh]/)) { error('DEPLOY_TIMEOUT must be a positive duration, such as 10m.') }
                     env.CHART_DIR = "${pwd()}/helm/${params.CHART_PATH}"
                     env.KUBECONFIG_DIR = "${pwd(tmp: true)}/tanzu-kube"
                     env.KUBECONFIG = "${env.KUBECONFIG_DIR}/config"
-                    env.API_IMAGE = "${params.HARBOR_HOST}/gold-api"
-                    env.DASHBOARD_IMAGE = "${params.HARBOR_HOST}/gold-dashboard"
+                    env.API_IMAGE = "${params.HARBOR_HOST}/${params.HARBOR_PROJECT}/gold-api"
+                    env.DASHBOARD_IMAGE = "${params.HARBOR_HOST}/${params.HARBOR_PROJECT}/gold-dashboard"
+                    env.HELM_VALUES = params.HELM_VALUES?.trim() ? "${env.CHART_DIR}/${params.HELM_VALUES.trim()}" : ''
+                    env.HELM_EXTRA_ARGS = "--set runtime.existingClaim=${params.RUNTIME_CLAIM.trim()}"
+                    if (params.IMAGE_PULL_SECRET?.trim()) {
+                        env.HELM_EXTRA_ARGS += " --set imagePullSecrets[0].name=${params.IMAGE_PULL_SECRET.trim()}"
+                    }
                 }
             }
         }

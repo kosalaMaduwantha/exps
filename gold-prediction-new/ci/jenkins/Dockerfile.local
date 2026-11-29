@@ -1,0 +1,32 @@
+# Local Jenkins image used to validate the gold-prediction pipelines.
+#
+# Build from the repository root:
+#   docker build -f ci/jenkins/Dockerfile.local -t gold-jenkins:local ci/jenkins
+#
+# DOCKER_GID must match the host Docker socket group:
+#   stat -c '%g' /var/run/docker.sock
+FROM jenkins/jenkins:lts-jdk17
+
+USER root
+
+ARG DOCKER_GID=970
+ARG HELM_VERSION=v3.19.0
+ARG KUBECTL_VERSION=v1.37.3
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl git make unzip docker.io \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd -g "${DOCKER_GID}" dockerhost \
+ && usermod -aG dockerhost jenkins
+
+RUN curl -fsSL "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
+      | tar -xz -C /tmp \
+ && mv /tmp/linux-amd64/helm /usr/local/bin/helm \
+ && curl -fsSL -o /usr/local/bin/kubectl \
+      "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl" \
+ && chmod +x /usr/local/bin/kubectl
+
+COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
+RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
+
+USER jenkins

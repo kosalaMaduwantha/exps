@@ -1,0 +1,84 @@
+# Jenkins Configuration as Code for the local gold-prediction validation server.
+#
+# Copy this file, replace every REPLACE_ME value, and mount it at
+# /var/jenkins_home/casc_configs/jenkins.yaml. Do not commit real secrets.
+jenkins:
+  systemMessage: "Gold prediction CI/CD - local minikube validation"
+  numExecutors: 2
+  mode: NORMAL
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "REPLACE_JENKINS_ADMIN_PASSWORD"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  crumbIssuer:
+    standard:
+      excludeClientIPFromCrumb: false
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "harbor-user"
+              username: "REPLACE_HARBOR_PUSH_USER"
+              password: "REPLACE_HARBOR_PUSH_PASSWORD"
+              description: "Harbor push credential"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "harbor-puller"
+              username: "REPLACE_HARBOR_PULL_USER"
+              password: "REPLACE_HARBOR_PULL_PASSWORD"
+              description: "Harbor pull-only robot credential"
+
+jobs:
+  - script: |
+      pipelineJob('gold-api-build') {
+        description('Build and push the gold-api image to Harbor.')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('file:///src/gold-prediction') }
+                branch('main')
+              }
+            }
+            scriptPath('ci/jenkins/Jenkinsfile.api')
+          }
+        }
+      }
+
+      pipelineJob('gold-dashboard-build') {
+        description('Build and push the gold-dashboard image to Harbor.')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('file:///src/gold-prediction') }
+                branch('main')
+              }
+            }
+            scriptPath('ci/jenkins/Jenkinsfile.dashboard')
+          }
+        }
+      }
+
+      pipelineJob('gold-deploy-local') {
+        description('Build, push and deploy both services to minikube using helm/gold-prediction.')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('file:///src/gold-prediction') }
+                branch('main')
+              }
+            }
+            scriptPath('ci/jenkins/Jenkinsfile.local')
+          }
+        }
+      }

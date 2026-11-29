@@ -1,7 +1,11 @@
 .PHONY: registry-login image-build image-tag image-push
 
+DOCKER_CONFIG ?= $(HOME)/.docker
+HELM_VALUES ?=
+HELM_EXTRA_ARGS ?=
+
 registry-login:
-	@mkdir -p "$$DOCKER_CONFIG"
+	@mkdir -p "$(DOCKER_CONFIG)"
 	@printf '%s' "$$HARBOR_PASS" | docker login "$$HARBOR_HOST" --username "$$HARBOR_USER" --password-stdin
 
 image-build:
@@ -23,13 +27,13 @@ tanzu-login:
 	kubectl get pods -n "$$NAMESPACE"
 
 helm-lint:
-	helm lint "$$CHART_DIR" --set-string "api.image.repository=$$API_IMAGE" --set-string "api.image.tag=$$API_TAG" --set-string "dashboard.image.repository=$$DASHBOARD_IMAGE" --set-string "dashboard.image.tag=$$DASHBOARD_TAG"
+	helm lint "$$CHART_DIR" $(if $(HELM_VALUES),-f $(HELM_VALUES)) $(HELM_EXTRA_ARGS) --set-string "api.image.repository=$$API_IMAGE" --set-string "api.image.tag=$$API_TAG" --set-string "dashboard.image.repository=$$DASHBOARD_IMAGE" --set-string "dashboard.image.tag=$$DASHBOARD_TAG"
 
 helm-render:
-	helm template "$$RELEASE_NAME" "$$CHART_DIR" --namespace "$$NAMESPACE" --set-string "api.image.repository=$$API_IMAGE" --set-string "api.image.tag=$$API_TAG" --set-string "dashboard.image.repository=$$DASHBOARD_IMAGE" --set-string "dashboard.image.tag=$$DASHBOARD_TAG"
+	helm template "$$RELEASE_NAME" "$$CHART_DIR" --namespace "$$NAMESPACE" $(if $(HELM_VALUES),-f $(HELM_VALUES)) $(HELM_EXTRA_ARGS) --set-string "api.image.repository=$$API_IMAGE" --set-string "api.image.tag=$$API_TAG" --set-string "dashboard.image.repository=$$DASHBOARD_IMAGE" --set-string "dashboard.image.tag=$$DASHBOARD_TAG"
 
 helm-deploy:
-	helm upgrade --install "$$RELEASE_NAME" "$$CHART_DIR" --namespace "$$NAMESPACE" --atomic --timeout "$$DEPLOY_TIMEOUT" --set-string "api.image.repository=$$API_IMAGE" --set-string "api.image.tag=$$API_TAG" --set-string "dashboard.image.repository=$$DASHBOARD_IMAGE" --set-string "dashboard.image.tag=$$DASHBOARD_TAG"
+	helm upgrade --install "$$RELEASE_NAME" "$$CHART_DIR" --namespace "$$NAMESPACE" --atomic --timeout "$$DEPLOY_TIMEOUT" $(if $(HELM_VALUES),-f $(HELM_VALUES)) $(HELM_EXTRA_ARGS) --set-string "api.image.repository=$$API_IMAGE" --set-string "api.image.tag=$$API_TAG" --set-string "dashboard.image.repository=$$DASHBOARD_IMAGE" --set-string "dashboard.image.tag=$$DASHBOARD_TAG"
 
 helm-verify:
 	kubectl rollout status "deployment/$$RELEASE_NAME-api" -n "$$NAMESPACE" --timeout="$$DEPLOY_TIMEOUT"

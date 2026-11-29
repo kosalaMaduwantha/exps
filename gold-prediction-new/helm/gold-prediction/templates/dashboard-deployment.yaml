@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "gold.dashboardName" . }}
+  labels:
+    {{- include "gold.labels" . | nindent 4 }}
+    app.kubernetes.io/component: dashboard
 spec:
   replicas: {{ .Values.dashboard.replicas }}
   selector:
@@ -11,10 +14,35 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: {{ include "gold.dashboardName" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: dashboard
     spec:
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if .Values.dashboard.waitForApi.enabled }}
+      initContainers:
+        - name: wait-for-api
+          image: {{ printf "%s:%s" .Values.dashboard.image.repository (toString .Values.dashboard.image.tag) | quote }}
+          imagePullPolicy: {{ .Values.dashboard.image.pullPolicy }}
+          command:
+            - python
+            - -c
+            - |
+              import sys, time, urllib.request
+              url = "http://{{ include "gold.apiName" . }}:{{ .Values.api.service.port }}/ready"
+              deadline = time.time() + {{ int .Values.dashboard.waitForApi.timeoutSeconds }}
+              while time.time() < deadline:
+                  try:
+                      with urllib.request.urlopen(url, timeout=5) as response:
+                          if response.status == 200:
+                              sys.exit(0)
+                  except Exception:
+                      pass
+                  time.sleep(5)
+              print("Timed out waiting for " + url, file=sys.stderr)
+              sys.exit(1)
       {{- end }}
       containers:
         - name: dashboard
@@ -23,7 +51,7 @@ spec:
           env:
             - {name: GOLD_SERVING_STACK, value: "v2"}
             - name: GOLD_API_URL
-              value: {{ printf "http://%s:8000" (include "gold.apiName" .) | quote }}
+              value: {{ printf "http://%s:%v" (include "gold.apiName" .) .Values.api.service.port | quote }}
           ports:
             - {name: http, containerPort: 8501}
           startupProbe:

@@ -2,11 +2,21 @@ apiVersion: v1
 kind: Service
 metadata:
   name: {{ include "gold.dashboardName" . }}
+  labels:
+    {{- include "gold.labels" . | nindent 4 }}
+    app.kubernetes.io/component: dashboard
+  {{- with .Values.dashboard.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
-  type: ClusterIP
+  type: {{ .Values.dashboard.service.type }}
   selector:
     app.kubernetes.io/name: {{ include "gold.dashboardName" . }}
   ports:
     - name: http
-      port: 8501
+      port: {{ .Values.dashboard.service.port }}
       targetPort: http
+      {{- if and (eq .Values.dashboard.service.type "NodePort") .Values.dashboard.service.nodePort }}
+      nodePort: {{ .Values.dashboard.service.nodePort }}
+      {{- end }}

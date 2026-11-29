@@ -1,10 +1,14 @@
 pipeline {
-    agent { label 'docker' }
-    tools { git 'Default' }
-    options { skipDefaultCheckout(true); disableConcurrentBuilds() }
+    agent any
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
     parameters {
-        string(name: 'HARBOR_HOST', defaultValue: 'pr-harbour.pabc.int', description: 'Harbor hostname and optional port')
-        string(name: 'HARBOR_CREDENTIALS_ID', defaultValue: 'harbor-user', description: 'Jenkins username/password credentials ID')
+        string(name: 'HARBOR_HOST', defaultValue: 'pr-harbour.pabc.int', description: 'Harbor hostname and optional port, without a URL scheme')
+        string(name: 'HARBOR_PROJECT', defaultValue: 'gold-prediction', description: 'Harbor project that stores the images')
+        string(name: 'HARBOR_CREDENTIALS_ID', defaultValue: 'harbor-user', description: 'Jenkins username/password credential ID with push permission')
     }
     environment {
         DOCKERFILE = 'Dockerfile.dashboard'
@@ -16,13 +20,20 @@ pipeline {
         stage('Prepare image') {
             steps {
                 script {
-                    if (!params.HARBOR_HOST?.trim() || !params.HARBOR_CREDENTIALS_ID?.trim()) {
-                        error('Set HARBOR_HOST and HARBOR_CREDENTIALS_ID.')
+                    if (!params.HARBOR_HOST?.trim() || !params.HARBOR_PROJECT?.trim() || !params.HARBOR_CREDENTIALS_ID?.trim()) {
+                        error('Set HARBOR_HOST, HARBOR_PROJECT and HARBOR_CREDENTIALS_ID.')
+                    }
+                    if (!(params.HARBOR_HOST ==~ /[A-Za-z0-9.-]+(:[0-9]+)?/)) {
+                        error('HARBOR_HOST must be a hostname with an optional port and no scheme, such as harbor.example.com:80.')
+                    }
+                    if (!(params.HARBOR_PROJECT ==~ /[a-z0-9][a-z0-9._-]*/)) {
+                        error('HARBOR_PROJECT must be a valid Harbor project name.')
                     }
                     env.HARBOR_HOST = params.HARBOR_HOST.trim()
+                    env.HARBOR_PROJECT = params.HARBOR_PROJECT.trim()
                     env.COMMIT_ID = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
                     env.LOCAL_IMAGE = "${env.IMAGE_NAME}:${env.COMMIT_ID}"
-                    env.REMOTE_IMAGE = "${env.HARBOR_HOST}/${env.IMAGE_NAME}:${env.COMMIT_ID}"
+                    env.REMOTE_IMAGE = "${env.HARBOR_HOST}/${env.HARBOR_PROJECT}/${env.IMAGE_NAME}:${env.COMMIT_ID}"
                     env.DOCKER_CONFIG = "${pwd(tmp: true)}/harbor-docker-config"
                     echo "Commit: ${env.COMMIT_ID}; image: ${env.REMOTE_IMAGE}"
                 }
@@ -40,7 +51,14 @@ pipeline {
         stage('Push image') {
             steps {
                 sh 'make image-push'
-                echo "Published ${env.REMOTE_IMAGE}"
+                script {
+                    env.IMAGE_DIGEST = sh(
+                        script: "docker inspect --format='{{index .RepoDigests 0}}' '${env.REMOTE_IMAGE}'",
+                        returnStdout: true
+                    ).trim()
+                    echo "Published ${env.REMOTE_IMAGE}"
+                    echo "Digest: ${env.IMAGE_DIGEST}"
+                }
             }
         }
     }
@@ -50,7 +68,7 @@ pipeline {
         always {
             script {
                 if (env.DOCKER_CONFIG?.trim()) {
-                    dir(env.DOCKER_CONFIG) { deleteDir() }
+                    sh "rm -rf '${env.DOCKER_CONFIG}'"
                 }
             }
             cleanWs(deleteDirs: true)

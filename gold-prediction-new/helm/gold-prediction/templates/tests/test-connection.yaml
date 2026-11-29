@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ .Release.Name }}-test-connection"
+  labels:
+    {{- include "gold.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  restartPolicy: Never
+  {{- with .Values.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: smoke-test
+      image: {{ printf "%s:%s" .Values.dashboard.image.repository (toString .Values.dashboard.image.tag) | quote }}
+      imagePullPolicy: {{ .Values.dashboard.image.pullPolicy }}
+      command:
+        - python
+        - -c
+        - |
+          import sys, urllib.request
+          checks = {
+              "api-ready": "http://{{ include "gold.apiName" . }}:{{ .Values.api.service.port }}/ready",
+              "dashboard-health": "http://{{ include "gold.dashboardName" . }}:{{ .Values.dashboard.service.port }}/_stcore/health",
+          }
+          failed = False
+          for name, url in checks.items():
+              try:
+                  with urllib.request.urlopen(url, timeout=10) as response:
+                      print(f"{name}: HTTP {response.status}")
+                      if response.status != 200:
+                          failed = True
+              except Exception as exc:
+                  print(f"{name}: FAILED ({exc})", file=sys.stderr)
+                  failed = True
+          sys.exit(1 if failed else 0)
