@@ -29,6 +29,13 @@ pipeline {
     environment {
         KUBECONFIG = "${params.KUBECONFIG}"
         CHART_DIR = 'helm/gold-prediction'
+        HARBOR_HOST = "${params.HARBOR_HOST}"
+        HARBOR_PROJECT = "${params.HARBOR_PROJECT}"
+        NAMESPACE = "${params.NAMESPACE}"
+        RELEASE_NAME = "${params.RELEASE_NAME}"
+        RUNTIME_CLAIM = "${params.RUNTIME_CLAIM}"
+        SERVICE_TYPE = "${params.SERVICE_TYPE}"
+        DEPLOY_TIMEOUT = "${params.DEPLOY_TIMEOUT}"
         API_IMAGE = "${params.HARBOR_HOST}/${params.HARBOR_PROJECT}/gold-api"
         DASHBOARD_IMAGE = "${params.HARBOR_HOST}/${params.HARBOR_PROJECT}/gold-dashboard"
     }

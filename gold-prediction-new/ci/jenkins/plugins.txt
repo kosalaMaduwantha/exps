@@ -7,5 +7,5 @@ git
 git-client
 credentials
 credentials-binding
-workspace-cleanup
+ws-cleanup
 pipeline-stage-view

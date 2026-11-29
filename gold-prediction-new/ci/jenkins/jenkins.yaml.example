@@ -36,10 +36,19 @@ credentials:
               password: "REPLACE_HARBOR_PULL_PASSWORD"
               description: "Harbor pull-only robot credential"
 
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+
 jobs:
   - script: |
       pipelineJob('gold-api-build') {
         description('Build and push the gold-api image to Harbor.')
+        parameters {
+          stringParam('HARBOR_HOST', '192.168.1.11:80', 'Harbor host and optional port, no scheme')
+          stringParam('HARBOR_PROJECT', 'gold-prediction', 'Harbor project for the image')
+          stringParam('HARBOR_CREDENTIALS_ID', 'harbor-user', 'Jenkins credential with push permission')
+        }
         definition {
           cpsScm {
             scm {
@@ -55,6 +64,11 @@ jobs:
 
       pipelineJob('gold-dashboard-build') {
         description('Build and push the gold-dashboard image to Harbor.')
+        parameters {
+          stringParam('HARBOR_HOST', '192.168.1.11:80', 'Harbor host and optional port, no scheme')
+          stringParam('HARBOR_PROJECT', 'gold-prediction', 'Harbor project for the image')
+          stringParam('HARBOR_CREDENTIALS_ID', 'harbor-user', 'Jenkins credential with push permission')
+        }
         definition {
           cpsScm {
             scm {

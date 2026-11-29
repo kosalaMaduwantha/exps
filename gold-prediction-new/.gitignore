@@ -14,3 +14,8 @@ artifacts/xgboost
 artifacts/prophet
 data/_archive*
 data/raw
+
+# Local deployment secrets and environment-specific files
+ci/jenkins/jenkins.yaml
+ci/jenkins/jenkins-cli.jar
+values-local.yaml

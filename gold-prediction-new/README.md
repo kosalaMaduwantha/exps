@@ -83,6 +83,8 @@ or the old `forecast` stage, which performed a refit. Shared algorithms remain
 available as typed library functions for notebook use.
 
 For Docker Compose and Kubernetes deployment, see [container deployment](docs/container_deployment.md).
+For the validated local minikube + Harbor + Helm + Jenkins workflow, see
+[local Helm and Jenkins deployment](docs/local_helm_jenkins_deployment.md).
 
 ## API and Streamlit dashboard setup
 

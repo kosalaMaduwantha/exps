@@ -10,16 +10,21 @@ FROM jenkins/jenkins:lts-jdk17
 USER root
 
 ARG DOCKER_GID=970
+ARG DOCKER_CLI_VERSION=29.10.1
 ARG HELM_VERSION=v3.19.0
 ARG KUBECTL_VERSION=v1.37.3
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl git make unzip docker.io \
+ && apt-get install -y --no-install-recommends ca-certificates curl git make unzip \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd -g "${DOCKER_GID}" dockerhost \
  && usermod -aG dockerhost jenkins
 
-RUN curl -fsSL "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
+RUN curl -fsSL "https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKER_CLI_VERSION}.tgz" \
+      | tar -xz -C /tmp \
+ && mv /tmp/docker/docker /usr/local/bin/docker \
+ && chmod +x /usr/local/bin/docker \
+ && curl -fsSL "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
       | tar -xz -C /tmp \
  && mv /tmp/linux-amd64/helm /usr/local/bin/helm \
  && curl -fsSL -o /usr/local/bin/kubectl \
