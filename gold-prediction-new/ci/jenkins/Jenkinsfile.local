@@ -21,6 +21,7 @@ pipeline {
         string(name: 'RELEASE_NAME', defaultValue: 'gold-prediction', description: 'Helm release name')
         string(name: 'RUNTIME_CLAIM', defaultValue: 'gold-runtime', description: 'Existing runtime PVC containing config.json, data and artifacts')
         string(name: 'IMAGE_TAG', defaultValue: '', description: 'Image tag; defaults to the short Git commit')
+        string(name: 'HELM_VALUES', defaultValue: '', description: 'Optional extra values file, relative to the repository root')
         string(name: 'KUBECONFIG', defaultValue: '/var/jenkins_home/.kube/config', description: 'Kubeconfig path available inside the Jenkins agent')
         string(name: 'DEPLOY_TIMEOUT', defaultValue: '10m', description: 'Helm/rollout timeout')
         choice(name: 'SERVICE_TYPE', choices: ['NodePort', 'ClusterIP'], description: 'Service type for API and dashboard')
@@ -35,6 +36,7 @@ pipeline {
         RELEASE_NAME = "${params.RELEASE_NAME}"
         RUNTIME_CLAIM = "${params.RUNTIME_CLAIM}"
         SERVICE_TYPE = "${params.SERVICE_TYPE}"
+        HELM_VALUES = "${params.HELM_VALUES}"
         DEPLOY_TIMEOUT = "${params.DEPLOY_TIMEOUT}"
         API_IMAGE = "${params.HARBOR_HOST}/${params.HARBOR_PROJECT}/gold-api"
         DASHBOARD_IMAGE = "${params.HARBOR_HOST}/${params.HARBOR_PROJECT}/gold-dashboard"
@@ -58,6 +60,14 @@ pipeline {
                     env.IMAGE_TAG = params.IMAGE_TAG?.trim() ? params.IMAGE_TAG.trim() : env.COMMIT_ID
                     if (!(env.IMAGE_TAG ==~ /[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}/)) {
                         error('IMAGE_TAG is not a valid Docker tag.')
+                    }
+                    if (params.HELM_VALUES?.trim()) {
+                        if (params.HELM_VALUES.contains('..') || !(params.HELM_VALUES.trim() ==~ /[A-Za-z0-9_.\/-]+/)) {
+                            error('HELM_VALUES must be a relative path inside the repository.')
+                        }
+                        if (!fileExists(params.HELM_VALUES.trim())) {
+                            error("HELM_VALUES does not exist: ${params.HELM_VALUES}")
+                        }
                     }
                     env.DOCKER_CONFIG = "${pwd(tmp: true)}/harbor-docker-config"
                     sh '''
@@ -128,7 +138,11 @@ pipeline {
             steps {
                 sh '''
                     set -eu
-                    helm lint "$CHART_DIR" \
+                    HELM_VALUES_ARG=""
+                    if [ -n "${HELM_VALUES:-}" ]; then
+                      HELM_VALUES_ARG="-f $HELM_VALUES"
+                    fi
+                    helm lint "$CHART_DIR" $HELM_VALUES_ARG \
                       --set-string api.image.repository="$API_IMAGE" \
                       --set-string api.image.tag="$IMAGE_TAG" \
                       --set-string dashboard.image.repository="$DASHBOARD_IMAGE" \
@@ -138,6 +152,7 @@ pipeline {
                       --set api.service.type="$SERVICE_TYPE" \
                       --set dashboard.service.type="$SERVICE_TYPE"
                     helm template "$RELEASE_NAME" "$CHART_DIR" --namespace "$NAMESPACE" \
+                      $HELM_VALUES_ARG \
                       --set-string api.image.repository="$API_IMAGE" \
                       --set-string api.image.tag="$IMAGE_TAG" \
                       --set-string dashboard.image.repository="$DASHBOARD_IMAGE" \
@@ -153,8 +168,13 @@ pipeline {
             steps {
                 sh '''
                     set -eu
+                    HELM_VALUES_ARG=""
+                    if [ -n "${HELM_VALUES:-}" ]; then
+                      HELM_VALUES_ARG="-f $HELM_VALUES"
+                    fi
                     helm upgrade --install "$RELEASE_NAME" "$CHART_DIR" \
                       --namespace "$NAMESPACE" --create-namespace \
+                      $HELM_VALUES_ARG \
                       --set-string api.image.repository="$API_IMAGE" \
                       --set-string api.image.tag="$IMAGE_TAG" \
                       --set-string dashboard.image.repository="$DASHBOARD_IMAGE" \

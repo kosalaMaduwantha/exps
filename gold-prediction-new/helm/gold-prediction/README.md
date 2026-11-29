@@ -99,9 +99,17 @@ gateway:
     hostname: gold.example.com
 ```
 
+For a local minikube/Gateway Fabric test, use the committed example:
+
+```bash
+helm upgrade --install gold-prediction ./gold-prediction -n gold \
+  -f values-local.yaml \
+  -f gold-prediction/values-minikube-gateway.yaml
+```
+
 For an NGINX Ingress Controller, set `ingress.enabled=true` instead. See
 [`docs/nginx-gateway.md`](../../docs/nginx-gateway.md) for existing-gateway,
-cross-namespace, TLS, DNS, and troubleshooting instructions.
+cross-namespace, TLS, DNS, local validation, and troubleshooting instructions.
 
 ## Access
 

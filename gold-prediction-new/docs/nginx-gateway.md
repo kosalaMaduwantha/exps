@@ -332,6 +332,164 @@ kubectl -n gold describe ingress gold-prediction-ingress
 | `ingress.tls.*` | disabled | TLS secret in the application namespace |
 | `ingress.api.*` / `ingress.dashboard.*` | example hostnames | Ingress host and path |
 
+## Local minikube validation (performed)
+
+This flow was executed in the local minikube cluster. It used Gateway API CRDs v1.7.0 and
+NGINX Gateway Fabric 2.9.1.
+
+### 1. Install the Gateway API CRDs
+
+If they are not already present:
+
+```bash
+kubectl get crd gateways.gateway.networking.k8s.io
+
+kubectl apply -f \
+  https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
+```
+
+### 2. Install NGINX Gateway Fabric with a NodePort data plane
+
+Minikube has no LoadBalancer implementation, so use NodePort and a fixed port:
+
+```bash
+helm upgrade --install ngf \
+  oci://ghcr.io/nginx/charts/nginx-gateway-fabric \
+  --namespace nginx-gateway --create-namespace \
+  --set nginx.service.type=NodePort \
+  --set 'nginx.service.nodePorts[0].port=30080' \
+  --set 'nginx.service.nodePorts[0].listenerPort=80' \
+  --wait --timeout 10m
+```
+
+Verify:
+
+```bash
+kubectl get gatewayclass nginx
+# ACCEPTED=True
+kubectl -n nginx-gateway get pods,svc
+```
+
+The chart creates the `GatewayClass` named `nginx`. The data plane is not created until a
+`Gateway` exists.
+
+### 3. Deploy the services with the local gateway values
+
+The chart includes `helm/gold-prediction/values-minikube-gateway.yaml`. It creates
+`gold-gateway` in the `gold` namespace with hostnames `gold-api.local` and `gold.local`,
+and keeps both Services `ClusterIP`.
+
+```bash
+helm upgrade --install gold-prediction ./helm/gold-prediction \
+  --namespace gold --create-namespace \
+  -f values-local.yaml \
+  -f helm/gold-prediction/values-minikube-gateway.yaml \
+  --wait --timeout 10m
+```
+
+Check:
+
+```bash
+kubectl -n gold get gateway,httproute
+kubectl -n gold get svc gold-gateway-nginx
+kubectl -n gold describe httproute gold-prediction-api
+kubectl -n gold describe httproute gold-prediction-dashboard
+```
+
+Expected result from the validation:
+
+```text
+NAME           CLASS   ADDRESS          PROGRAMMED
+gold-gateway   nginx   10.107.223.107   True
+
+NAME                              HOSTNAMES
+gold-prediction-api               ["gold-api.local"]
+gold-prediction-dashboard         ["gold.local"]
+```
+
+Both HTTPRoutes reported `Accepted=True` and `ResolvedRefs=True`.
+
+NGINX Gateway Fabric creates the data plane in the Gateway namespace. With the fixed
+NodePort above it is:
+
+```text
+service/gold-gateway-nginx   NodePort   10.107.223.107   80:30080/TCP
+```
+
+### 4. Access through the Gateway
+
+Use the minikube node IP and the Gateway data-plane NodePort:
+
+```bash
+NODE_IP=$(kubectl get nodes \
+  -o jsonpath='{.items[0].status.addresses[?(@.type=="InternalIP")].address}')
+GW_PORT=$(kubectl -n gold get svc gold-gateway-nginx \
+  -o jsonpath='{.spec.ports[0].nodePort}')
+
+curl -s -H 'Host: gold-api.local'  http://$NODE_IP:$GW_PORT/health
+curl -s -H 'Host: gold-api.local'  http://$NODE_IP:$GW_PORT/ready
+curl -s -H 'Host: gold-api.local'  http://$NODE_IP:$GW_PORT/models
+curl -s -o /dev/null -w '%{http_code}\n' \
+  -H 'Host: gold.local' http://$NODE_IP:$GW_PORT/_stcore/health
+```
+
+Validated responses:
+
+- API `/health`: 200
+- API `/ready`: 200 with `"status":"ok"`
+- API `/models`: 200
+- Dashboard `/_stcore/health`: 200
+- Dashboard `/`: 200
+- Unknown host: 404
+
+For a browser, map both hostnames to the minikube node IP:
+
+```bash
+echo "192.168.49.2 gold.local gold-api.local" | sudo tee -a /etc/hosts
+```
+
+Then open:
+
+- `http://gold.local:30080/`
+- `http://gold-api.local:30080/docs`
+
+Or use a local port-forward and the `Host` header:
+
+```bash
+kubectl -n gold port-forward svc/gold-gateway-nginx 8080:80
+curl -H 'Host: gold.local' http://localhost:8080/
+```
+
+### 5. Deploy through Jenkins
+
+`ci/jenkins/Jenkinsfile.local` accepts a `HELM_VALUES` parameter. To deploy the gateway
+configuration through the local pipeline:
+
+```bash
+java -jar jenkins-cli.jar -s http://localhost:8080 -auth admin:admin \
+  build gold-deploy-local -f \
+  -p HELM_VALUES=helm/gold-prediction/values-minikube-gateway.yaml \
+  -p SERVICE_TYPE=ClusterIP
+```
+
+`SERVICE_TYPE=ClusterIP` is important; otherwise the pipeline's `--set` overrides the
+values file and re-exposes the Services as NodePorts.
+
+### 6. Cleanup
+
+Remove only the gateway components when you want to go back to NodePort/port-forward:
+
+```bash
+helm upgrade gold-prediction ./helm/gold-prediction -n gold \
+  -f values-local.yaml \
+  --set gateway.enabled=false \
+  --set api.service.type=NodePort \
+  --set dashboard.service.type=NodePort
+
+helm uninstall ngf -n nginx-gateway
+kubectl delete namespace nginx-gateway
+```
+
 ## Troubleshooting
 
 | Symptom | Check |

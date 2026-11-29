@@ -1,0 +1,46 @@
+# Local minikube example: expose both services through NGINX Gateway Fabric.
+#
+# Prerequisites:
+#   - Gateway API CRDs installed
+#   - NGINX Gateway Fabric installed with a NodePort data plane (see
+#     docs/nginx-gateway.md)
+#   - the runtime PVC populated and the harbor-pull Secret created
+#
+# Use it with an image values file:
+#   helm upgrade --install gold-prediction ./helm/gold-prediction -n gold \
+#     -f values-local.yaml -f values-minikube-gateway.yaml
+gateway:
+  enabled: true
+  create: true
+  name: gold-gateway
+  namespace: gold
+  className: nginx
+  http:
+    enabled: true
+    port: 80
+  https:
+    enabled: false
+  allowedRoutes:
+    namespaces:
+      from: Same
+  api:
+    hostname: gold-api.local
+    path: /
+    pathType: PathPrefix
+  dashboard:
+    hostname: gold.local
+    path: /
+    pathType: PathPrefix
+
+# Keep both Services private; the Gateway is the external entry point.
+api:
+  service:
+    type: ClusterIP
+dashboard:
+  service:
+    type: ClusterIP
+
+runtime:
+  existingClaim: gold-runtime
+imagePullSecrets:
+  - name: harbor-pull

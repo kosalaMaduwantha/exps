@@ -84,6 +84,10 @@ jobs:
 
       pipelineJob('gold-deploy-local') {
         description('Build, push and deploy both services to minikube using helm/gold-prediction.')
+        parameters {
+          stringParam('HELM_VALUES', '', 'Optional extra values file, relative to the repository root')
+          stringParam('SERVICE_TYPE', 'NodePort', 'NodePort or ClusterIP')
+        }
         definition {
           cpsScm {
             scm {
