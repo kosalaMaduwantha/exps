@@ -1,0 +1,48 @@
+{{- if and .Values.gateway.enabled .Values.gateway.create }}
+{{- $ns := .Values.gateway.namespace | default .Release.Namespace }}
+apiVersion: {{ .Values.gateway.apiVersion }}
+kind: Gateway
+metadata:
+  name: {{ required "gateway.name is required when gateway.create=true" .Values.gateway.name }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "gold.labels" . | nindent 4 }}
+    app.kubernetes.io/component: gateway
+  {{- with .Values.gateway.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  gatewayClassName: {{ required "gateway.className is required when gateway.create=true" .Values.gateway.className }}
+  {{- with .Values.gateway.addresses }}
+  addresses:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  listeners:
+    {{- if .Values.gateway.http.enabled }}
+    - name: http
+      protocol: HTTP
+      port: {{ .Values.gateway.http.port }}
+      {{- with .Values.gateway.http.hostname }}
+      hostname: {{ . | quote }}
+      {{- end }}
+      allowedRoutes:
+        {{- toYaml $.Values.gateway.allowedRoutes | nindent 8 }}
+    {{- end }}
+    {{- if .Values.gateway.https.enabled }}
+    - name: https
+      protocol: HTTPS
+      port: {{ .Values.gateway.https.port }}
+      {{- with .Values.gateway.https.hostname }}
+      hostname: {{ . | quote }}
+      {{- end }}
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - group: ""
+            kind: Secret
+            name: {{ required "gateway.https.secretName is required when gateway.https.enabled=true" .Values.gateway.https.secretName }}
+      allowedRoutes:
+        {{- toYaml $.Values.gateway.allowedRoutes | nindent 8 }}
+    {{- end }}
+{{- end }}

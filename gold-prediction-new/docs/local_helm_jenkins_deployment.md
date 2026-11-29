@@ -447,6 +447,9 @@ uses the in-repository chart. For a real cluster:
 
 - Store `values-<environment>.yaml` with resources, replicas, ingress/TLS, and the real
   storage class.
+- For NGINX Gateway Fabric or the NGINX Ingress Controller, see
+  [`nginx-gateway.md`](nginx-gateway.md). Put the gateway/ingress values in the
+  environment values file and pass it to the deploy pipeline with `HELM_VALUES`.
 - Set resource requests/limits; the chart defaults to `{}`.
 - Use immutable image tags or digests. The local pipeline prints the pushed image
   digests.

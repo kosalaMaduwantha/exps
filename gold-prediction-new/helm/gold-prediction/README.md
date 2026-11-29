@@ -38,6 +38,11 @@ UID `10001` (the image user).
 | `runtime.existingClaim` | `gold-runtime` | Required; the chart does not create it |
 | `imagePullSecrets` | `[]` | For a private registry, e.g. `[{name: harbor-pull}]` |
 | `api.resources` / `dashboard.resources` | `{}` | Set requests/limits for real clusters |
+| `gateway.enabled` | `false` | Render Gateway API `Gateway`/`HTTPRoute` resources |
+| `gateway.create` | `false` | Create a Gateway, or reuse an existing one |
+| `gateway.name` / `namespace` / `className` | `gold-gateway` / release ns / `nginx` | Gateway identity and class |
+| `gateway.api` / `gateway.dashboard` | example hostnames | Route hostname, path, path type |
+| `ingress.enabled` | `false` | Render an Ingress instead of Gateway API |
 
 The API and dashboard probes use `/health`, `/ready` and `/_stcore/health`.
 
@@ -76,6 +81,27 @@ kubectl -n gold rollout status deploy/gold-prediction-dashboard
 The Helm test pod checks `GET /ready` on the API and `GET /_stcore/health` on
 the dashboard from inside the cluster. It uses the dashboard image, so it also
 verifies the pull secret.
+
+## Expose through NGINX
+
+For NGINX Gateway Fabric, enable Gateway API mode:
+
+```yaml
+gateway:
+  enabled: true
+  create: false
+  name: nginx-gateway
+  namespace: nginx-gateway
+  sectionName: http
+  api:
+    hostname: gold-api.example.com
+  dashboard:
+    hostname: gold.example.com
+```
+
+For an NGINX Ingress Controller, set `ingress.enabled=true` instead. See
+[`docs/nginx-gateway.md`](../../docs/nginx-gateway.md) for existing-gateway,
+cross-namespace, TLS, DNS, and troubleshooting instructions.
 
 ## Access
 

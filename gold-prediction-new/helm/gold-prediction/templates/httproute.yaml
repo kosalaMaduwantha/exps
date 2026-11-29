@@ -1,0 +1,9 @@
+{{- if .Values.gateway.enabled }}
+{{- if and (eq (.Values.gateway.api.hostname | default "") (.Values.gateway.dashboard.hostname | default ""))
+           (eq (.Values.gateway.api.path | default "/") (.Values.gateway.dashboard.path | default "/")) }}
+{{- fail "gateway.api and gateway.dashboard need distinct hostnames or distinct paths" }}
+{{- end }}
+{{ include "gold.httpRoute" (dict "root" . "service" (include "gold.apiName" .) "cfg" .Values.gateway.api "port" .Values.api.service.port) }}
+---
+{{ include "gold.httpRoute" (dict "root" . "service" (include "gold.dashboardName" .) "cfg" .Values.gateway.dashboard "port" .Values.dashboard.service.port) }}
+{{- end }}

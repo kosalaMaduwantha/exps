@@ -53,3 +53,58 @@ dashboard:
 runtime:
   existingClaim: gold-runtime
 imagePullSecrets: []
+
+# Optional Gateway API exposure (NGINX Gateway Fabric or another Gateway API
+# implementation). Disabled by default; services remain ClusterIP/NodePort.
+gateway:
+  enabled: false
+  apiVersion: gateway.networking.k8s.io/v1
+  # Reuse a platform-managed Gateway (recommended), or let this chart create one.
+  create: false
+  name: gold-gateway
+  namespace: ""          # defaults to the release namespace
+  className: nginx       # from `kubectl get gatewayclass`
+  sectionName: ""        # e.g. http or https; empty attaches to all matching listeners
+  annotations: {}
+  addresses: []          # e.g. [{type: IPAddress, value: 203.0.113.10}]
+  # Used only when create=true. For a shared Gateway, its listeners already exist.
+  allowedRoutes:
+    namespaces:
+      from: Same         # Same | All | Selector
+  http:
+    enabled: true
+    port: 80
+    hostname: ""         # empty accepts any hostname
+  https:
+    enabled: false
+    port: 443
+    hostname: ""
+    secretName: ""       # TLS Secret in the Gateway namespace
+  api:
+    hostname: gold-api.example.com
+    path: /
+    pathType: PathPrefix
+    stripPrefix: false
+  dashboard:
+    hostname: gold.example.com
+    path: /
+    pathType: PathPrefix
+    stripPrefix: false
+
+# Optional Ingress exposure (NGINX Ingress Controller). Use this only when the
+# cluster exposes an IngressClass rather than a GatewayClass.
+ingress:
+  enabled: false
+  className: nginx
+  annotations: {}
+  tls:
+    enabled: false
+    secretName: gold-tls
+  api:
+    hostname: gold-api.example.com
+    path: /
+    pathType: Prefix
+  dashboard:
+    hostname: gold.example.com
+    path: /
+    pathType: Prefix

@@ -85,6 +85,8 @@ available as typed library functions for notebook use.
 For Docker Compose and Kubernetes deployment, see [container deployment](docs/container_deployment.md).
 For the validated local minikube + Harbor + Helm + Jenkins workflow, see
 [local Helm and Jenkins deployment](docs/local_helm_jenkins_deployment.md).
+To expose the services through NGINX Gateway Fabric (Gateway API) or the NGINX
+Ingress Controller, see [NGINX Gateway configuration](docs/nginx-gateway.md).
 
 ## API and Streamlit dashboard setup
 
