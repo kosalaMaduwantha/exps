@@ -7,15 +7,14 @@ Loan impairment occurs when a financial institution expects that it will not rec
 ## Economic Factors quater wise data
 
 ### 1. Exchange Rate
-The exchange rate represents the value of one currency in terms of another currency (here it is UDS - LKR).
+The exchange rate is quoted in Sri Lankan rupees per US dollar (LKR/USD).
 
 ex:
     1 USD = 300 LKR
 
 
 ### 2. Inflation
-NCPI(HL)
-The rate at which the general price level rises, usually measured by CPI.
+The headline NCPI is a price index. Inflation is its percentage change over a specified period, provided the index observations are comparable.
 
 ### 3. GDP Growth
 
@@ -31,3 +30,9 @@ The cost of borrowing. Models use the policy rate, government bond yields or the
 
 Unemployment Rate %
 The unemployment rate measures the percentage of people in the labour force who are unemployed but available for work and actively seeking employment.
+
+### 6. Labour Force Participation
+
+The participation rate measures the share of the working-age population in the labour force, whether employed or unemployed.
+
+See the [workbook audit and factor notes](eda-findings.md) for dataset-specific units and limitations.
